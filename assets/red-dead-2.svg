@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a0808"/>
+      <stop offset="40%" stop-color="#be2525"/>
+      <stop offset="72%" stop-color="#f08328"/>
+      <stop offset="100%" stop-color="#1a0605"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0c0403" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="300" cy="340" r="165" fill="#ffd166" opacity="0.88"/>
+  <!-- Red mesa cliffs -->
+  <path d="M0,490 L130,490 L155,445 L220,445 L250,515 L360,515 L395,430 L500,430 L535,490 L600,490 L600,800 L0,800 Z" fill="#1e0706"/>
+  <!-- Lone cowboy & horse silhouette -->
+  <g fill="#0c0302">
+    <ellipse cx="305" cy="485" rx="46" ry="22"/>
+    <path d="M262,482 L248,548 L262,548 L274,498 Z"/>
+    <path d="M332,482 L348,548 L360,548 L344,496 Z"/>
+    <path d="M340,472 L368,425 L388,432 L360,480 Z"/>
+    <!-- Rider -->
+    <rect x="292" y="425" width="22" height="44" rx="4"/>
+    <circle cx="303" cy="412" r="10"/>
+    <ellipse cx="303" cy="404" rx="22" ry="4"/>
+    <rect x="294" y="394" width="18" height="10" rx="2"/>
+  </g>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(255,209,102,0.28)" stroke-width="2"/>
+  <text x="42" y="704" fill="#ffb870" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">WESTERN · OPEN WORLD</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="33" font-weight="800" letter-spacing="-0.5">RED DEAD REDEMPTION 2</text>
+</svg>

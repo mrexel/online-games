@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0c10"/><stop offset="50%" stop-color="#292116"/><stop offset="100%" stop-color="#0e0b08"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="38%" r="44%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.58"/><stop offset="55%" stop-color="#b45309" stop-opacity="0.18"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#090705" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#halo)"/>
+  <!-- Golden headband circlet -->
+  <path d="M180,275 Q240,210 300,260 Q360,210 420,275" fill="none" stroke="#facc15" stroke-width="11" stroke-linecap="round"/>
+  <path d="M225,255 Q265,280 288,265" fill="none" stroke="#fef08a" stroke-width="5"/>
+  <path d="M375,255 Q335,280 312,265" fill="none" stroke="#fef08a" stroke-width="5"/>
+  <!-- Glowing staff silhouette -->
+  <line x1="150" y1="540" x2="450" y2="210" stroke="#f59e0b" stroke-width="14" stroke-linecap="round"/>
+  <line x1="150" y1="540" x2="450" y2="210" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="300" cy="400" r="140" fill="none" stroke="#facc15" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(250,204,21,0.34)" stroke-width="2"/>
+  <text x="42" y="704" fill="#fde047" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">MYTHOLOGY · ACTION RPG</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.5">BLACK MYTH: WUKONG</text>
+</svg>

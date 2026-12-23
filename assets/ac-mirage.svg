@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1508"/><stop offset="48%" stop-color="#92400e"/><stop offset="80%" stop-color="#d97706"/><stop offset="100%" stop-color="#171006"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#0c0904" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="300" cy="285" r="140" fill="#fde68a" opacity="0.4"/>
+  <!-- Desert mosque domes & minarets -->
+  <g fill="#1c1207">
+    <path d="M160,510 Q230,380 300,510 Z"/>
+    <path d="M260,520 Q360,340 460,520 Z"/>
+    <rect x="95" y="290" width="22" height="240"/>
+    <polygon points="95,290 106,240 117,290"/>
+    <rect x="485" y="270" width="24" height="260"/>
+    <polygon points="485,270 497,220 509,270"/>
+  </g>
+  <!-- Hooded emblem crest -->
+  <polygon points="300,195 365,365 300,320 235,365" fill="none" stroke="#fef3c7" stroke-width="6"/>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(253,230,138,0.34)" stroke-width="2"/>
+  <text x="42" y="704" fill="#fde68a" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">STEALTH · ACTION</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="35" font-weight="800" letter-spacing="-0.5">ASSASSIN'S CREED MIRAGE</text>
+</svg>

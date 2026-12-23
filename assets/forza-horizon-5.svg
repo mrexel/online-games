@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="42%" stop-color="#38bdf8"/>
+      <stop offset="72%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#1c1010"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#120906" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sky)"/>
+  <circle cx="430" cy="240" r="82" fill="#fff7cc" opacity="0.92"/>
+  <!-- Desert canyon mountains -->
+  <polygon points="0,480 140,350 280,455 430,305 600,455 600,800 0,800" fill="#7c2d12"/>
+  <polygon points="0,535 190,420 350,510 510,415 600,490 600,800 0,800" fill="#431407"/>
+  <!-- Winding golden road -->
+  <path d="M100,800 Q260,600 320,510 Q380,420 340,390" fill="none" stroke="#1e1b18" stroke-width="110" stroke-linecap="round"/>
+  <path d="M100,800 Q260,600 320,510" fill="none" stroke="#fdba74" stroke-width="5" stroke-dasharray="22 18"/>
+  <!-- Hypercar speed streak silhouette -->
+  <path d="M135,595 L235,542 L395,542 L465,595 L455,622 L125,622 Z" fill="#0f172a" stroke="#fb923c" stroke-width="3"/>
+  <rect x="330" y="598" width="95" height="9" rx="4" fill="#fb7185"/>
+  <rect x="155" y="598" width="70" height="9" rx="4" fill="#fde047"/>
+
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(251,146,60,0.38)" stroke-width="2"/>
+  <text x="42" y="704" fill="#fdba74" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">OPEN WORLD · RACING</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-1">FORZA HORIZON 5</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0d10"/>
+      <stop offset="48%" stop-color="#261f12"/>
+      <stop offset="100%" stop-color="#0c0a07"/>
+    </linearGradient>
+    <radialGradient id="treeGlow" cx="50%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#ffe18a" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#d49c2b" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#080705" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sky)"/>
+  <rect width="600" height="800" fill="url(#treeGlow)"/>
+
+  <!-- Spectral Golden Tree -->
+  <g fill="#f5c962" opacity="0.82">
+    <path d="M270,560 Q282,420 268,300 Q220,250 130,220 Q218,225 276,265 Q250,180 190,115 Q268,175 292,248 Q300,145 302,75 Q318,160 315,248 Q355,165 425,112 Q365,190 330,268 Q390,228 476,216 Q388,255 335,305 Q320,425 334,560 Z"/>
+  </g>
+  <circle cx="300" cy="235" r="150" fill="none" stroke="#ffd873" stroke-opacity="0.32" stroke-width="2"/>
+  <circle cx="300" cy="235" r="190" fill="none" stroke="#ffd873" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Drifting golden embers -->
+  <g fill="#ffe48f">
+    <circle cx="150" cy="310" r="3" opacity="0.7"/>
+    <circle cx="440" cy="280" r="2.5" opacity="0.8"/>
+    <circle cx="220" cy="175" r="2" opacity="0.6"/>
+    <circle cx="390" cy="180" r="3" opacity="0.7"/>
+    <circle cx="195" cy="430" r="2.5" opacity="0.5"/>
+    <circle cx="415" cy="405" r="2.5" opacity="0.6"/>
+  </g>
+
+  <!-- Cliff ridge -->
+  <path d="M0,610 Q140,565 250,590 Q310,550 400,585 Q500,555 600,605 L600,800 L0,800 Z" fill="#120f0b"/>
+  <!-- Lone armored knight silhouette -->
+  <g fill="#080705" stroke="#eab308" stroke-opacity="0.35" stroke-width="1.5">
+    <circle cx="300" cy="488" r="13"/>
+    <path d="M282,504 L318,504 L326,570 L274,570 Z"/>
+    <path d="M280,506 L252,555 L268,595 L286,570 Z"/>
+    <line x1="322" y1="538" x2="358" y2="472" stroke="#f5d06e" stroke-width="3.5"/>
+  </g>
+
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(245,201,98,0.28)" stroke-width="2"/>
+  <text x="42" y="704" fill="#f5c962" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">ACTION RPG · SOULS-LIKE</text>
+  <text x="42" y="750" fill="#fff7e6" font-family="system-ui, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">ELDEN RING</text>
+</svg>

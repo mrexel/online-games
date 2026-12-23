@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e14"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f0a0a"/>
+    </linearGradient>
+    <radialGradient id="wolf" cx="50%" cy="36%" r="42%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.45"/><stop offset="60%" stop-color="#cbd5e1" stop-opacity="0.14"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#070a0d" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#wolf)"/>
+  <!-- Twin crossed swords -->
+  <g stroke="#e2e8f0" stroke-width="8" stroke-linecap="round">
+    <line x1="170" y1="190" x2="430" y2="510"/>
+    <line x1="430" y1="190" x2="170" y2="510"/>
+  </g>
+  <!-- Angular wolf medallion silhouette -->
+  <polygon points="300,225 380,295 360,410 300,455 240,410 220,295" fill="#0f172a" stroke="#e2e8f0" stroke-width="4"/>
+  <!-- Glowing amber/crimson eyes -->
+  <polygon points="258,318 286,328 264,340" fill="#ef4444"/>
+  <polygon points="342,318 314,328 336,340" fill="#ef4444"/>
+  <polygon points="288,382 312,382 300,402" fill="#cbd5e1"/>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(226,232,240,0.3)" stroke-width="2"/>
+  <text x="42" y="704" fill="#fca5a5" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">FANTASY · RPG CLASSIC</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">THE WITCHER 3</text>
+</svg>

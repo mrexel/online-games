@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050814"/><stop offset="52%" stop-color="#0e1b35"/><stop offset="100%" stop-color="#1b1526"/>
+    </linearGradient>
+    <radialGradient id="nebula" cx="55%" cy="32%" r="45%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="60%" stop-color="#fb923c" stop-opacity="0.16"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#050811" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#nebula)"/>
+  <!-- Starfield -->
+  <g fill="#ffffff">
+    <circle cx="95" cy="110" r="2"/><circle cx="190" cy="80" r="1.5"/><circle cx="480" cy="140" r="2.2"/>
+    <circle cx="510" cy="260" r="1.6"/><circle cx="130" cy="240" r="1.8"/><circle cx="410" cy="95" r="2"/>
+  </g>
+  <!-- Retro NASA-inspired rainbow arc -->
+  <path d="M90,520 A210,210 0 0 1 510,520" fill="none" stroke="#ef4444" stroke-width="10"/>
+  <path d="M112,520 A188,188 0 0 1 488,520" fill="none" stroke="#f97316" stroke-width="10"/>
+  <path d="M134,520 A166,166 0 0 1 466,520" fill="none" stroke="#facc15" stroke-width="10"/>
+  <path d="M156,520 A144,144 0 0 1 444,520" fill="none" stroke="#38bdf8" stroke-width="10"/>
+  <!-- Planet horizon -->
+  <circle cx="300" cy="360" r="92" fill="#0f2942" stroke="#bae6fd" stroke-width="2.5"/>
+  <path d="M170,405 Q300,460 430,315" fill="none" stroke="#f8fafc" stroke-width="4" opacity="0.6"/>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(186,230,253,0.32)" stroke-width="2"/>
+  <text x="42" y="704" fill="#bae6fd" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">SPACE · SCI-FI RPG</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">STARFIELD</text>
+</svg>

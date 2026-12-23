@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b0e2e"/>
+      <stop offset="42%" stop-color="#e94d5b"/>
+      <stop offset="72%" stop-color="#ff9a4a"/>
+      <stop offset="100%" stop-color="#181223"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff099"/>
+      <stop offset="100%" stop-color="#ff6b4a"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="55%" stop-color="#0a0910" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#09070e" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="300" cy="360" r="145" fill="url(#sun)" opacity="0.92"/>
+  <g fill="#1b0f27" opacity="0.22">
+    <rect x="120" y="405" width="360" height="9"/>
+    <rect x="120" y="428" width="360" height="12"/>
+    <rect x="120" y="454" width="360" height="16"/>
+  </g>
+  <!-- Coast skyline -->
+  <g fill="#140c1f">
+    <rect x="40" y="445" width="44" height="160"/>
+    <rect x="92" y="395" width="52" height="210"/>
+    <rect x="160" y="430" width="38" height="175"/>
+    <rect x="210" y="455" width="60" height="150"/>
+    <rect x="330" y="440" width="48" height="165"/>
+    <rect x="394" y="380" width="60" height="225"/>
+    <rect x="468" y="420" width="42" height="185"/>
+    <rect x="520" y="445" width="58" height="160"/>
+  </g>
+  <!-- Palm silhouettes -->
+  <g fill="#0c0714">
+    <path d="M55 640 Q72 470 112 310 Q100 470 84 640 Z"/>
+    <path d="M110 315 Q42 290 10 330 Q62 318 112 328 Z"/>
+    <path d="M110 315 Q68 250 18 258 Q74 275 112 318 Z"/>
+    <path d="M110 315 Q160 265 215 280 Q158 292 112 320 Z"/>
+    <path d="M110 315 Q172 305 220 345 Q162 326 112 328 Z"/>
+
+    <path d="M548 640 Q522 460 486 300 Q502 470 520 640 Z"/>
+    <path d="M488 302 Q548 265 595 292 Q542 290 488 314 Z"/>
+    <path d="M488 302 Q430 250 385 268 Q438 276 488 312 Z"/>
+    <path d="M488 302 Q420 302 375 340 Q435 322 488 318 Z"/>
+  </g>
+  <!-- Perspective highway + sports car silhouette -->
+  <polygon points="150,800 260,550 340,550 450,800" fill="#14101e"/>
+  <polygon points="295,555 305,555 316,800 284,800" fill="#ffba5c" opacity="0.7"/>
+  <!-- Stylized sports car rear -->
+  <path d="M185,680 L215,632 L385,632 L415,680 L422,718 L178,718 Z" fill="#0d0a16" stroke="#ff7c52" stroke-width="2.5"/>
+  <rect x="202" y="684" width="60" height="10" rx="5" fill="#ff3b5c"/>
+  <rect x="338" y="684" width="60" height="10" rx="5" fill="#ff3b5c"/>
+  <rect x="220" y="642" width="160" height="22" rx="6" fill="#2a1638"/>
+
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <!-- Steelbook poster border + typography -->
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+  <text x="42" y="704" fill="#ffb870" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">OPEN WORLD · ACTION</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.5">GRAND THEFT AUTO V</text>
+</svg>

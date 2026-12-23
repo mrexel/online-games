@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071928"/><stop offset="50%" stop-color="#113850"/><stop offset="100%" stop-color="#2c1e0c"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#050d14" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <!-- Hex strategy grid -->
+  <g stroke="rgba(251,191,36,0.28)" stroke-width="2.5" fill="rgba(251,191,36,0.06)">
+    <polygon points="300,190 365,228 365,302 300,340 235,302 235,228"/>
+    <polygon points="170,265 235,303 235,377 170,415 105,377 105,303"/>
+    <polygon points="430,265 495,303 495,377 430,415 365,377 365,303"/>
+    <polygon points="300,340 365,378 365,452 300,490 235,452 235,378"/>
+  </g>
+  <!-- Globe meridians -->
+  <circle cx="300" cy="340" r="102" fill="none" stroke="#fde047" stroke-width="4"/>
+  <ellipse cx="300" cy="340" rx="48" ry="102" fill="none" stroke="#fde047" stroke-width="2.5" opacity="0.7"/>
+  <line x1="198" y1="340" x2="402" y2="340" stroke="#fde047" stroke-width="2.5" opacity="0.7"/>
+  <text x="278" y="362" fill="#fff7ed" font-family="serif" font-size="56" font-weight="800">VII</text>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(251,191,36,0.34)" stroke-width="2"/>
+  <text x="42" y="704" fill="#fde047" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">STRATEGY · EMPIRE</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">CIVILIZATION VII</text>
+</svg>

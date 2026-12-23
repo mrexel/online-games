@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140709"/><stop offset="50%" stop-color="#3b0c15"/><stop offset="100%" stop-color="#0b0405"/>
+    </linearGradient>
+    <radialGradient id="blood" cx="50%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.52"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#090304" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#blood)"/>
+  <!-- Moon behind bare twisted branches -->
+  <circle cx="300" cy="240" r="95" fill="#fecaca" opacity="0.22"/>
+  <g stroke="#0e0506" stroke-width="11" fill="none" stroke-linecap="round">
+    <path d="M0,450 Q130,380 210,270"/><path d="M120,380 Q150,310 135,230"/>
+    <path d="M600,430 Q470,360 390,250"/><path d="M480,360 Q450,290 465,210"/>
+  </g>
+  <!-- Umbrella/bio emblem silhouette -->
+  <g transform="translate(300,385)">
+    <polygon points="0,-100 85,-48 85,48 0,100 -85,48 -85,-48" fill="none" stroke="#f87171" stroke-width="6"/>
+    <circle cx="0" cy="0" r="30" fill="#ef4444" opacity="0.85"/>
+    <circle cx="0" cy="0" r="14" fill="#140709"/>
+  </g>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(239,68,68,0.34)" stroke-width="2"/>
+  <text x="42" y="704" fill="#fca5a5" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">HORROR · SURVIVAL</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="37" font-weight="800" letter-spacing="-0.5">RESIDENT EVIL 4</text>
+</svg>

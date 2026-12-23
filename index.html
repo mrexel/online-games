@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayVault — Rent & Stream 24 Famous Games</title>
+  <meta name="description" content="Instant cloud game rental storefront with accounts, rewards, bundles, flash deals, rent-to-own equity, verified reviews, and playable browser streaming." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner container">
+      <a href="#top" class="brand" id="brandHome" aria-label="PlayVault Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="var(--accent)" />
+            <path d="M11 9.5L19 14L11 18.5V9.5Z" fill="#06100D" />
+          </svg>
+        </span>
+        <span class="brand-name">Play<span class="accent-text">Vault</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-link active" data-view="store" id="navStore">Store</button>
+        <button class="nav-link" data-view="library" id="navLibrary">
+          My Rentals
+          <span class="nav-pill" id="activeRentalsBadge" hidden>0</span>
+        </button>
+        <button class="nav-link" data-view="account" id="navAccount">Account</button>
+        <button class="nav-link" data-view="admin" id="navAdmin">Admin</button>
+        <a href="#bundles" class="nav-link" data-scroll="bundles">Bundles</a>
+        <a href="#memberships" class="nav-link" data-scroll="memberships">Plans</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="openCmdBtn" title="Quick Search (Ctrl+K or /)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15">
+            <circle cx="9" cy="9" r="6" /><path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+          </svg>
+          <span class="cmd-label">Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button class="server-status" id="openSpeedTestBtn" title="Run Cloud Latency & Speed Test">
+          <span class="pulse-dot"></span>
+          <span class="mono" id="navPingText">11ms</span>
+        </button>
+
+        <button class="icon-nav-btn" id="openWishlistNavBtn" title="Wishlist">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18">
+            <path d="M10 16.5l-1.1-1C4.6 11.7 2 9.4 2 6.6A3.6 3.6 0 015.6 3c1.6 0 3.1.8 4.4 2.1C11.3 3.8 12.8 3 14.4 3A3.6 3.6 0 0118 6.6c0 2.8-2.6 5.1-6.9 8.9L10 16.5z" />
+          </svg>
+          <span class="mini-badge" id="wishlistBadge" hidden>0</span>
+        </button>
+
+        <button class="wallet-btn" id="walletBtn" title="Wallet Credit — click to top up or redeem">
+          <span class="mono" id="walletBalance">$42.50</span>
+          <span class="wallet-plus">+</span>
+        </button>
+
+        <button class="cart-btn" id="openCartBtn" aria-label="Open rental cart">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 4h2l1.6 8.2a1.5 1.5 0 001.5 1.2h6.8a1.5 1.5 0 001.4-1l1.7-5.4H6" />
+            <circle cx="8.5" cy="16.5" r="1.2" fill="currentColor" />
+            <circle cx="14.5" cy="16.5" r="1.2" fill="currentColor" />
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <select id="langSelect" class="control-select" style="height:36px;padding:0 8px;font-size:0.78rem;font-weight:600" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="uz">UZ</option>
+        </select>
+
+        <button class="account-pill" id="accountPillBtn" title="Account & Switch Profile">
+          <span class="acc-avatar" id="navAvatar">👑</span>
+          <span class="acc-name" id="navAccountName">alexm_pro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== STORE VIEW ==================== -->
+    <div id="storeView">
+      <!-- Featured Hero Spotlight Carousel -->
+      <section class="hero" aria-label="Featured game spotlight">
+        <div class="hero-backdrop" id="heroBackdrop"></div>
+        <div class="hero-vignette"></div>
+
+        <div class="container hero-content">
+          <div class="hero-copy" id="heroCopy">
+            <div class="hero-eyebrow">
+              <span class="tag-live"><span class="pulse-dot sm"></span> INSTANT CLOUD RENTAL</span>
+              <span class="hero-feature-tag" id="heroTag">Most Rented This Week</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">Grand Theft Auto V</h1>
+            <p class="hero-subtitle" id="heroDesc">
+              Dive into the sun-soaked streets of Los Santos and Blaine County. Stream at 4K 60 FPS with zero 115 GB download required.
+            </p>
+
+            <div class="hero-specs">
+              <span class="spec-chip"><strong id="heroRating">4.9</strong> ★ Rating</span>
+              <span class="spec-chip mono" id="heroRes">4K · 60 FPS HDR</span>
+              <span class="spec-chip mono" id="heroSaved">Save 115 GB</span>
+              <span class="spec-chip accent-chip mono" id="heroPrice">From $2.99 / 3h</span>
+            </div>
+
+            <div class="hero-cta-row">
+              <button class="btn btn-primary btn-lg" id="heroRentBtn">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M6.5 4.5l9 5.5-9 5.5V4.5z"/></svg>
+                Rent &amp; Play Now
+              </button>
+              <button class="btn btn-secondary btn-lg" id="heroDetailsBtn">Game Details</button>
+              <button class="btn btn-ghost btn-lg" id="heroWishlistBtn">♡ Wishlist</button>
+            </div>
+          </div>
+
+          <div class="hero-showcase">
+            <div class="hero-card-stack">
+              <img id="heroPoster" src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg" alt="Featured Game Poster" />
+              <div class="hero-card-badge mono">
+                <span class="pulse-dot sm"></span>
+                <span id="heroRigs">28/32 Rigs Ready</span>
+              </div>
+            </div>
+
+            <div class="hero-carousel-controls">
+              <button class="icon-circle" id="heroPrev" aria-label="Previous featured game">‹</button>
+              <div class="hero-dots" id="heroDots"></div>
+              <button class="icon-circle" id="heroNext" aria-label="Next featured game">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Value Metrics Strip -->
+      <section class="metrics-strip">
+        <div class="container metrics-grid">
+          <div class="metric-item">
+            <span class="metric-value mono">24</span>
+            <span class="metric-label">World-Famous AAA Titles</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value mono">100%</span>
+            <span class="metric-label">Rent-to-Own Equity</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value mono">RTX 4090</span>
+            <span class="metric-label">Cloud GPU Performance</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value mono">VAULT10</span>
+            <span class="metric-label">Redeem $10 Gift Code</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Epic-style Weekly Free Cloud Trial Banner -->
+      <section class="free-trial-section">
+        <div class="container">
+          <div class="free-trial-card" id="weeklyFreeCard"></div>
+        </div>
+      </section>
+
+      <!-- Flash Deals Strip (Steam / PS Store Style) -->
+      <section class="section-compact" id="deals">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="eyebrow-pill amber">Flash Deals · Up to 40% Off</span>
+              <h2 class="section-title sm">Weekend Rental Specials</h2>
+            </div>
+            <div class="deal-countdown mono">
+              <span>ENDS IN</span>
+              <strong id="flashDealTimer">11:42:18</strong>
+            </div>
+          </div>
+          <div class="deals-strip" id="dealsStrip"></div>
+        </div>
+      </section>
+
+      <!-- Catalog Section -->
+      <section class="section" id="catalog">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title">Browse All 24 Famous Games</h2>
+              <p class="section-sub">Filter by genre, price, co-op, ray tracing, or compare up to 3 games side by side.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-secondary btn-sm" id="openQuizBtn">🎲 Help Me Pick</button>
+              <div class="catalog-counter mono" id="catalogCounter">Showing 24 games</div>
+            </div>
+          </div>
+
+          <!-- Search & Controls Toolbar -->
+          <div class="toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="9" r="6" />
+                <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+              </svg>
+              <input type="text" id="searchInput" placeholder="Search 24 games, studios, tags (e.g., Wukong, Horror, Co-op)..." />
+              <button class="search-clear" id="searchClear" hidden aria-label="Clear search">×</button>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="price-slider-wrap" title="Filter max 3-hour rental price">
+                <span class="mono">Max <strong id="maxPriceLabel">$5.00</strong>/3h</span>
+                <input type="range" id="maxPriceRange" min="1.5" max="5.0" step="0.5" value="5.0" />
+              </div>
+
+              <select id="platformFilter" class="control-select" aria-label="Filter by platform">
+                <option value="all">All Platforms</option>
+                <option value="Cloud PC">Cloud PC</option>
+                <option value="PS5 Stream">PS5 Stream</option>
+                <option value="Xbox Cloud">Xbox Cloud</option>
+              </select>
+
+              <select id="sortSelect" class="control-select" aria-label="Sort games">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="sale">Biggest Discount</option>
+                <option value="newest">Newest Releases</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Smart Quick-Tag Pills (Steam Style) -->
+          <div class="smart-filters" id="smartFilters">
+            <button class="smart-pill" data-smart="sale">🔥 On Sale</button>
+            <button class="smart-pill" data-smart="coop">👥 Co-Op / Multi</button>
+            <button class="smart-pill" data-smart="rayTracing">✨ Ray Tracing</button>
+            <button class="smart-pill" data-smart="fps120">⚡ 120 FPS</button>
+            <button class="smart-pill" data-smart="under250">💸 Under $2.50</button>
+          </div>
+
+          <!-- Genre Filter Pills -->
+          <div class="genre-chips" id="genreChips" role="tablist" aria-label="Filter by genre"></div>
+
+          <!-- Game Cards Grid -->
+          <div class="games-grid" id="gamesGrid"></div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="catalogEmpty" hidden>
+            <div class="empty-icon">🎮</div>
+            <h3>No games match your filters</h3>
+            <p>Try clearing your search term, raising the max price slider, or switching to all genres.</p>
+            <button class="btn btn-secondary" id="resetFiltersBtn">Reset All Filters</button>
+          </div>
+
+          <!-- Recently Viewed Strip -->
+          <div class="recent-wrap" id="recentlyViewedWrap" hidden>
+            <div class="recent-header">
+              <h3>Recently Viewed</h3>
+              <button class="footer-link-btn" id="clearRecentBtn">Clear history</button>
+            </div>
+            <div class="recent-strip" id="recentlyViewedStrip"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coming Soon Marketplace Radar -->
+      <section class="section" id="coming-soon">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="eyebrow-pill soon-pill" id="soonEyebrow">Coming Soon · 2027–2028</span>
+              <h2 class="section-title" id="soonTitle">Upcoming Releases Across All Marketplaces</h2>
+              <p class="section-sub" id="soonSub">Tracked across Steam, PlayStation, Xbox &amp; Epic. Tap Notify Me for day-one cloud rental access.</p>
+            </div>
+            <div class="catalog-counter mono" id="soonCounter">8 Upcoming</div>
+          </div>
+          <div class="soon-grid" id="comingSoonGrid"></div>
+        </div>
+      </section>
+
+      <!-- Curated Bundles Section (Humble / Steam Style) -->
+      <section class="section section-alt" id="bundles">
+        <div class="container">
+          <div class="section-center">
+            <span class="eyebrow-pill">Triple-Game Packs</span>
+            <h2 class="section-title">Curated Rental Bundles</h2>
+            <p class="section-sub">Rent 3 iconic blockbusters together on a 24-Hour Day Pass and unlock instant 30–35% bundle savings.</p>
+          </div>
+          <div class="bundles-grid" id="bundlesGrid"></div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-center">
+            <span class="eyebrow-pill">Built From the Best Stores</span>
+            <h2 class="section-title">How PlayVault Works</h2>
+            <p class="section-sub">Combining Xbox Cloud speed, GeForce NOW RTX power, Steam community tools, and Rent-to-Own equity.</p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num mono">01</span>
+              <div class="step-icon">🎮</div>
+              <h3>Pick a Game or Bundle</h3>
+              <p>Choose from 24 top games, wishlist favorites, compare specs side by side, or grab this week’s free cloud trial.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num mono">02</span>
+              <div class="step-icon">🪙</div>
+              <h3>Earn Points &amp; Equity</h3>
+              <p>Every rental earns Rewards Points AND builds 100% Rent-to-Own equity toward permanently unlocking the game.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num mono">03</span>
+              <div class="step-icon">⚡</div>
+              <h3>Stream Right in Browser</h3>
+              <p>Test your nearest edge server ping, launch in under 15 seconds, and save progress seamlessly across devices.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Membership Plans -->
+      <section class="section section-alt" id="memberships">
+        <div class="container">
+          <div class="section-center">
+            <span class="eyebrow-pill">Play More, Pay Less</span>
+            <h2 class="section-title">Optional Vault Memberships</h2>
+            <p class="section-sub">Pay-as-you-go anytime, or unlock up to 50% off every rental plus 3× Loyalty Points.</p>
+
+            <div class="billing-toggle" role="group" aria-label="Billing interval">
+              <button class="toggle-btn active" data-billing="monthly" id="billMonthly">Monthly</button>
+              <button class="toggle-btn" data-billing="annual" id="billAnnual">
+                Annual <span class="save-badge">Save 20%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="plans-grid" id="plansGrid"></div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section" id="faq">
+        <div class="container faq-wrap">
+          <div class="section-center">
+            <span class="eyebrow-pill">Quick Answers</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== MY RENTALS / LIBRARY VIEW ==================== -->
+    <div id="libraryView" hidden>
+      <section class="section library-section">
+        <div class="container">
+          <div class="library-header">
+            <div>
+              <span class="eyebrow-pill">Cloud Game Library</span>
+              <h1 class="section-title">My Active Rentals</h1>
+              <p class="section-sub">Launch any rented game directly in your browser, extend time, or inspect order receipts.</p>
+            </div>
+            <div class="library-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <div class="promo-row" style="margin:0">
+                <input type="text" id="joinRoomInput" placeholder="Squad ROOM-PV-..." style="width:155px;height:38px" />
+                <button class="btn btn-secondary btn-sm" id="joinRoomBtn">Join Squad</button>
+              </div>
+              <button class="btn btn-secondary" id="backToStoreBtn">← Browse More Games</button>
+            </div>
+          </div>
+
+          <div class="library-stats">
+            <div class="stat-box">
+              <span class="stat-label">Active Passes</span>
+              <span class="stat-val mono" id="statActiveCount">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Wallet Balance</span>
+              <span class="stat-val mono" id="statWallet">$42.50</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Rewards Points</span>
+              <span class="stat-val mono" id="statPoints">1,840</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Hours Played</span>
+              <span class="stat-val mono" id="statHoursPlayed">0.0h</span>
+            </div>
+          </div>
+
+          <div id="activeRentalsGrid" class="rentals-grid"></div>
+
+          <div class="empty-state" id="libraryEmpty" hidden>
+            <div class="empty-icon">🕹️</div>
+            <h3>Your rental vault is empty</h3>
+            <p>Rent any famous blockbuster using your wallet credit or claim the weekly free trial!</p>
+            <button class="btn btn-primary" id="exploreFromEmptyBtn">Explore 24 Games</button>
+          </div>
+
+          <div class="history-section" id="historySection" hidden>
+            <h2 class="history-title">Order &amp; Rental Receipts</h2>
+            <div class="history-table-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Game / Pass</th>
+                    <th>Duration</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ACCOUNT DASHBOARD VIEW ==================== -->
+    <div id="accountView" hidden>
+      <section class="section library-section">
+        <div class="container">
+          <!-- Profile Header Card -->
+          <div class="profile-hero">
+            <div class="profile-left">
+              <div class="profile-avatar-lg" id="accHeroAvatar">👑</div>
+              <div>
+                <div class="profile-name-row">
+                  <h1 id="accHeroName">Alex Mercer</h1>
+                  <span class="tier-badge" id="accHeroTier">Pro Gamer</span>
+                </div>
+                <p class="profile-meta mono">
+                  @<span id="accHeroTag">alexm_pro</span> · <span id="accHeroEmail">alex@playvault.demo</span>
+                </p>
+                <div class="xp-bar-wrap">
+                  <div class="xp-label mono"><span id="accLevelText">LVL 4</span> · <span id="accPointsInline">1,840 pts</span></div>
+                  <div class="xp-track"><div class="xp-fill" id="accXpFill" style="width: 68%"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button class="btn btn-secondary" id="openSwitchAccountBtn">Switch / Add Account</button>
+              <button class="btn btn-primary" id="accTopUpBtn">+ Add Credit</button>
+            </div>
+          </div>
+
+          <!-- Account Tabs -->
+          <div class="acc-tabs" id="accTabs">
+            <button class="acc-tab active" data-acctab="rewards">Rewards &amp; XP</button>
+            <button class="acc-tab" data-acctab="wishlist">Wishlist</button>
+            <button class="acc-tab" data-acctab="equity">Rent-to-Own Equity</button>
+            <button class="acc-tab" data-acctab="gifts">Gift Cards &amp; Redeem</button>
+            <button class="acc-tab" data-acctab="gallery">Gallery &amp; Trophies</button>
+            <button class="acc-tab" data-acctab="settings">Profile &amp; Theme</button>
+            <button class="acc-tab" data-acctab="orders">Receipts &amp; Devices</button>
+          </div>
+
+          <!-- Tab Panels -->
+          <div class="acc-panel" id="accTabContent"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ADMIN / OWNER DASHBOARD VIEW ==================== -->
+    <div id="adminView" hidden>
+      <section class="section library-section">
+        <div class="container">
+          <div class="library-header">
+            <div>
+              <span class="eyebrow-pill amber">Owner Console · Live Simulation</span>
+              <h1 class="section-title">PlayVault Admin Dashboard</h1>
+              <p class="section-sub">Add new games live, toggle flash-sale discounts, create promo codes, and track revenue &amp; RTX rig utilization.</p>
+            </div>
+            <button class="btn btn-secondary" id="adminBackToStoreBtn">← Back to Store</button>
+          </div>
+          <div id="adminDashboardContent"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating Compare Bar -->
+  <div class="compare-bar" id="compareBar" hidden>
+    <div class="container compare-bar-inner">
+      <div class="compare-items" id="compareBarItems"></div>
+      <div class="compare-bar-actions">
+        <button class="btn btn-secondary btn-sm" id="clearCompareBtn">Clear</button>
+        <button class="btn btn-primary btn-sm" id="openCompareModalBtn">Compare Specs →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="7" fill="var(--accent)" />
+              <path d="M11 9.5L19 14L11 18.5V9.5Z" fill="#06100D" />
+            </svg>
+          </span>
+          <span class="brand-name">Play<span class="accent-text">Vault</span></span>
+        </div>
+        <p class="footer-note">
+          24 blockbuster cloud rentals with multi-account switching, loyalty points, rent-to-own equity, wishlist, bundles, flash deals, gift codes (<code>VAULT10</code>), verified reviews &amp; playable browser streaming.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <a href="#deals" data-scroll="deals">Flash Deals</a>
+        <a href="#catalog" data-scroll="catalog">All 24 Games</a>
+        <a href="#bundles" data-scroll="bundles">Rental Bundles</a>
+        <a href="#memberships" data-scroll="memberships">Membership Plans</a>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Tools &amp; Demo</h4>
+        <button class="footer-link-btn" id="footerOpenAccount">Account &amp; Rewards</button>
+        <button class="footer-link-btn" id="footerOpenSpeedTest">Cloud Ping Speed Test</button>
+        <button class="footer-link-btn" id="footerOpenCmd">Quick Search (Ctrl+K)</button>
+        <button class="footer-link-btn" id="footerResetDemo">Reset All Demo Data</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 PlayVault Cloud Rentals v2.0 (Interactive Prototype).</span>
+      <span class="mono">Game titles belong to their respective publishers · Vector steelbook art</span>
+    </div>
+  </footer>
+
+  <!-- ==================== GAME DETAILS, REVIEWS & RENTAL MODAL ==================== -->
+  <div class="modal-backdrop" id="gameModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-lg">
+      <button class="modal-close" id="closeGameModal" aria-label="Close modal">×</button>
+      <div id="gameModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTH / SWITCH ACCOUNT MODAL ==================== -->
+  <div class="modal-backdrop" id="authModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-md">
+      <button class="modal-close" id="closeAuthModal" aria-label="Close modal">×</button>
+      <span class="eyebrow-pill">PlayVault Accounts</span>
+      <h2 class="modal-heading">Switch or Create Account</h2>
+      <p class="modal-desc">Every account keeps its own wallet, active rentals, rewards points, wishlist, and rent-to-own equity.</p>
+
+      <div class="auth-mode-tabs">
+        <button class="toggle-btn active" id="authTabSwitch">Switch Demo Account</button>
+        <button class="toggle-btn" id="authTabCreate">Create New Account</button>
+        <button class="toggle-btn" id="authTabLogin">Sign In</button>
+      </div>
+
+      <div id="authBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== WALLET TOP-UP MODAL ==================== -->
+  <div class="modal-backdrop" id="walletModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-sm">
+      <button class="modal-close" id="closeWalletModal" aria-label="Close wallet modal">×</button>
+      <span class="eyebrow-pill">Demo Wallet</span>
+      <h2 class="modal-heading">Top Up or Redeem Gift</h2>
+      <p class="modal-desc">Add instant credit for this account or redeem a gift code like <code>VAULT10</code> or a friend's <code>GIFT-PV-...</code> pass.</p>
+      <div class="wallet-current mono">Current balance: <strong id="walletModalBalance">$42.50</strong></div>
+      <div class="topup-grid">
+        <button class="topup-btn" data-amount="10">+$10.00</button>
+        <button class="topup-btn" data-amount="25">+$25.00</button>
+        <button class="topup-btn" data-amount="50">+$50.00</button>
+      </div>
+      <div class="promo-row">
+        <input type="text" id="walletRedeemInput" placeholder="Gift code (VAULT10 / GIFT-PV-...)" />
+        <button class="btn btn-primary btn-sm" id="walletRedeemBtn">Redeem</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SIDE-BY-SIDE COMPARE MODAL ==================== -->
+  <div class="modal-backdrop" id="compareModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-lg">
+      <button class="modal-close" id="closeCompareModal" aria-label="Close compare modal">×</button>
+      <span class="eyebrow-pill">Side-by-Side Specs</span>
+      <h2 class="modal-heading">Compare Games</h2>
+      <div id="compareTableWrap" class="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SMART GAME RECOMMENDER QUIZ MODAL ==================== -->
+  <div class="modal-backdrop" id="quizModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-md">
+      <button class="modal-close" id="closeQuizModal" aria-label="Close quiz modal">×</button>
+      <span class="eyebrow-pill">Smart Game Recommender</span>
+      <h2 class="modal-heading">What Should You Play Tonight?</h2>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CLOUD SPEED & PING TEST MODAL ==================== -->
+  <div class="modal-backdrop" id="speedModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-md">
+      <button class="modal-close" id="closeSpeedModal" aria-label="Close speed modal">×</button>
+      <span class="eyebrow-pill">GeForce NOW-Style Diagnostics</span>
+      <h2 class="modal-heading">Cloud Latency &amp; Stream Test</h2>
+      <p class="modal-desc">Benchmark regional RTX 4090 pods and pick the best server for lowest input lag.</p>
+      <div id="speedTestBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK SEARCH COMMAND PALETTE ==================== -->
+  <div class="modal-backdrop" id="cmdModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-cmd">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+          <circle cx="9" cy="9" r="6" /><path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+        </svg>
+        <input type="text" id="cmdInput" placeholder="Jump to any game, account, bundle, or speed test..." />
+        <button class="modal-close static" id="closeCmdModal" aria-label="Close search">×</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Rental Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2>Rental Cart</h2>
+        <span class="drawer-sub" id="cartHeaderSub">0 passes selected</span>
+      </div>
+      <button class="modal-close static" id="closeCartBtn" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo: PLAY20, FIRSTFREE, VIP30" />
+        <button class="btn btn-secondary btn-sm" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="applied-promo" id="appliedPromo" hidden>
+        <span id="appliedPromoText"></span>
+        <button id="removePromoBtn" aria-label="Remove promo">Remove</button>
+      </div>
+
+      <div class="cart-summary">
+        <div class="sum-row"><span>Subtotal</span><span class="mono" id="cartSubtotal">$0.00</span></div>
+        <div class="sum-row member-disc" id="cartMemberRow" hidden><span>Member Discount</span><span class="mono" id="cartMemberDiscount">-$0.00</span></div>
+        <div class="sum-row discount" id="cartDiscountRow" hidden><span>Promo Discount</span><span class="mono" id="cartDiscount">-$0.00</span></div>
+        <div class="sum-row total"><span>Total Due</span><span class="mono" id="cartTotal">$0.00</span></div>
+        <div class="sum-row wallet-note"><span>Rewards Earned</span><span class="mono accent-text" id="cartPointsEarn">+0 pts</span></div>
+        <div class="sum-row wallet-note"><span>Wallet After Purchase</span><span class="mono" id="cartWalletAfter">$42.50</span></div>
+      </div>
+
+      <button class="btn btn-primary btn-block btn-lg" id="checkoutBtn">
+        Complete Rental &amp; Unlock Now
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== INTERACTIVE CLOUD STREAM PLAYER ==================== -->
+  <div class="stream-overlay" id="streamOverlay" hidden aria-modal="true" role="dialog">
+    <div class="stream-topbar">
+      <div class="stream-game-info">
+        <span class="pulse-dot sm"></span>
+        <strong id="streamTitle">Game Title</strong>
+        <span class="stream-badge mono" id="streamQualityBadge">4K · 60 FPS</span>
+        <span class="stream-timer mono" id="streamTimerBadge">02:59:59 left</span>
+      </div>
+
+      <div class="stream-controls">
+        <select id="streamQualitySelect" class="stream-select" aria-label="Stream quality">
+          <option value="4K · 60 FPS">4K · 60 FPS</option>
+          <option value="1440p · 120 FPS">1440p · 120 FPS</option>
+          <option value="1080p · 60 FPS">1080p · 60 FPS</option>
+        </select>
+        <button class="stream-icon-btn" id="streamExtendBtn" title="Add +1 Hour mid-stream">+1h</button>
+        <button class="stream-icon-btn" id="streamShotBtn" title="Capture Screenshot to Gallery">📸</button>
+        <button class="stream-icon-btn" id="streamTouchBtn" title="Toggle Mobile Touch Pad">🎮</button>
+        <button class="stream-icon-btn active" id="streamHudToggle" title="Toggle telemetry HUD">HUD</button>
+        <button class="stream-icon-btn" id="streamMuteBtn" title="Toggle sound">🔊</button>
+        <button class="stream-icon-btn" id="streamHelpBtn" title="Controls guide">⌨</button>
+        <button class="stream-icon-btn" id="streamFullscreenBtn" title="Toggle fullscreen">⛶</button>
+        <button class="btn btn-danger btn-sm" id="exitStreamBtn">Save &amp; Exit</button>
+      </div>
+    </div>
+
+    <div class="stream-stage" id="streamStage">
+      <div class="stream-boot" id="streamBoot">
+        <div class="boot-spinner"></div>
+        <h2 id="bootStageTitle">Allocating RTX 4090 Cloud Node...</h2>
+        <p id="bootStageSub" class="mono">Edge Server: US-East-04 · Handshaking WebRTC stream</p>
+        <div class="boot-progress"><div class="boot-bar" id="bootBar"></div></div>
+      </div>
+
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <div class="stream-flash" id="streamFlash" hidden></div>
+
+      <!-- On-Screen Touch Controller -->
+      <div class="touch-controls" id="touchControls" hidden>
+        <div class="touch-dpad">
+          <button data-tkey="ArrowUp">▲</button>
+          <div class="dpad-mid">
+            <button data-tkey="ArrowLeft">◀</button>
+            <button data-tkey="ArrowRight">▶</button>
+          </div>
+          <button data-tkey="ArrowDown">▼</button>
+        </div>
+        <div class="touch-actions">
+          <button class="touch-action-btn" data-tkey="Space">DASH</button>
+        </div>
+      </div>
+
+      <div class="stream-hud mono" id="streamHud" hidden>
+        <div>PING <span id="hudPing">11ms</span></div>
+        <div>FPS <span id="hudFps">60</span></div>
+        <div>LOSS <span>0.0%</span></div>
+        <div>BITRATE <span id="hudBitrate">48 Mbps</span></div>
+        <div>SCORE <span id="hudScore">0</span></div>
+      </div>
+
+      <div class="stream-prompt" id="streamPrompt" hidden>
+        <div class="prompt-card">
+          <span class="eyebrow-pill" id="promptModeBadge">Cloud Playable Demo</span>
+          <h3 id="promptGameTitle">Ready to Stream</h3>
+          <p id="promptInstructions">Use Arrow keys / WASD or Mouse to play right inside the cloud stream window.</p>
+          <div class="prompt-actions">
+            <button class="btn btn-primary btn-lg" id="startMiniGameBtn">▶ Start Session</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stream-controls-help" id="streamControlsHelp" hidden>
+        <h4>Stream Controls</h4>
+        <ul id="controlsHelpList"></ul>
+        <button class="btn btn-secondary btn-sm btn-block" id="closeControlsHelp">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="player.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

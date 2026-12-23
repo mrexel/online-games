@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1713"/><stop offset="55%" stop-color="#1e2c23"/><stop offset="100%" stop-color="#070a08"/>
+    </linearGradient>
+    <radialGradient id="mist" cx="50%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#86efac" stop-opacity="0.28"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#070a08" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#mist)"/>
+  <!-- Overgrown forest pines -->
+  <g fill="#0c1510">
+    <polygon points="0,560 70,220 140,560"/><polygon points="80,580 150,270 220,580"/>
+    <polygon points="390,580 460,250 530,580"/><polygon points="470,560 540,210 610,560"/>
+  </g>
+  <!-- Firefly light spores -->
+  <g fill="#d9f99d" opacity="0.8">
+    <circle cx="195" cy="310" r="3"/><circle cx="380" cy="285" r="2.5"/><circle cx="290" cy="195" r="2"/>
+    <circle cx="430" cy="395" r="2.5"/><circle cx="160" cy="420" r="2"/><circle cx="330" cy="350" r="3"/>
+  </g>
+  <!-- Broken guitar emblem -->
+  <g transform="translate(300,360) rotate(-18)" fill="#2d3c31" stroke="#a7f3d0" stroke-width="2.5">
+    <rect x="-8" y="-170" width="16" height="170" rx="3"/>
+    <ellipse cx="0" cy="40" rx="58" ry="72"/>
+    <circle cx="0" cy="25" r="20" fill="#0d1410"/>
+    <path d="M-28,-120 Q0,-105 28,-125" fill="none" stroke="#86efac" stroke-width="3"/>
+  </g>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(134,239,172,0.28)" stroke-width="2"/>
+  <text x="42" y="704" fill="#86efac" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">SURVIVAL · STORY</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="35" font-weight="800" letter-spacing="-0.5">THE LAST OF US PART II</text>
+</svg>

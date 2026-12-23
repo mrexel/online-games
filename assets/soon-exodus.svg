@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#050b1f"/><stop offset="55%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0c1222"/></linearGradient><radialGradient id="s" cx="50%" cy="32%" r="40%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0.65"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="800" fill="url(#bg)"/><rect width="600" height="800" fill="url(#s)"/>
+  <circle cx="300" cy="300" r="120" fill="none" stroke="#93c5fd" stroke-width="6" stroke-dasharray="26 12"/>
+  <circle cx="300" cy="300" r="68" fill="#e0f2fe" opacity="0.22"/>
+  <polygon points="300,195 322,300 300,405 278,300" fill="#dbeafe"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(147,197,253,0.34)" stroke-width="2"/>
+  <text x="42" y="704" fill="#93c5fd" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">COMING APR 7, 2027</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="52" font-weight="900">EXODUS</text>
+</svg>

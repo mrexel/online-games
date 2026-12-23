@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e0842"/><stop offset="48%" stop-color="#e11d74"/><stop offset="100%" stop-color="#ff8a3d"/></linearGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#0d0514" stop-opacity="0.96"/></linearGradient></defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="145" fill="#fef08a" opacity="0.82"/>
+  <text x="200" y="420" fill="rgba(18,5,28,0.42)" font-family="system-ui, sans-serif" font-size="250" font-weight="900">VI</text>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(255,190,220,0.42)" stroke-width="2"/>
+  <text x="42" y="704" fill="#f9a8d4" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">PC EDITION · Q1 2027</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="900">GTA VI (PC)</text>
+</svg>

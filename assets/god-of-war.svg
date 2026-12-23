@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04101d"/>
+      <stop offset="45%" stop-color="#0d304c"/>
+      <stop offset="80%" stop-color="#1e4d6b"/>
+      <stop offset="100%" stop-color="#061019"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22e59b" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#22e59b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#040a12" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <!-- Northern lights -->
+  <path d="M0,210 Q150,90 310,190 Q470,290 600,140 L600,260 Q450,360 300,250 Q150,150 0,290 Z" fill="url(#aurora)"/>
+  <!-- Frost moon -->
+  <circle cx="300" cy="280" r="95" fill="#d9f3ff" opacity="0.22"/>
+  <circle cx="300" cy="280" r="68" fill="#e6f7ff" opacity="0.55"/>
+  <!-- Snowy fjord mountains -->
+  <polygon points="0,580 120,370 250,530 370,340 500,510 600,410 600,800 0,800" fill="#081523"/>
+  <polygon points="120,370 155,440 122,425 90,455" fill="#cce9fa" opacity="0.5"/>
+  <polygon points="370,340 412,420 372,405 335,435" fill="#cce9fa" opacity="0.5"/>
+  <!-- Glowing frost axe emblem -->
+  <g transform="translate(300,470) rotate(-28)">
+    <rect x="-5" y="-120" width="10" height="220" rx="4" fill="#cbd5e1"/>
+    <path d="M-5,-105 Q-72,-128 -78,-52 Q-42,-32 -5,-58 Z" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="2"/>
+  </g>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(125,211,252,0.3)" stroke-width="2"/>
+  <text x="42" y="704" fill="#7dd3fc" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">MYTHIC · ACTION</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">GOD OF WAR RAGNARÖK</text>
+</svg>

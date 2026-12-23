@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b241d"/><stop offset="52%" stop-color="#1b5e3c"/><stop offset="100%" stop-color="#0c140f"/></linearGradient><radialGradient id="g" cx="50%" cy="32%" r="42%"><stop offset="0%" stop-color="#bef264" stop-opacity="0.5"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="800" fill="url(#bg)"/><rect width="600" height="800" fill="url(#g)"/>
+  <circle cx="300" cy="285" r="110" fill="none" stroke="#d9f99d" stroke-width="3" stroke-opacity="0.45"/>
+  <polygon points="300,190 326,285 300,455 274,285" fill="#ecfccb" opacity="0.88"/>
+  <rect x="245" y="295" width="110" height="14" rx="5" fill="#84cc16"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(190,242,100,0.34)" stroke-width="2"/>
+  <text x="42" y="704" fill="#bef264" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">COMING FEB 23, 2027</text>
+  <text x="42" y="750" fill="#ffffff" font-family="system-ui, sans-serif" font-size="56" font-weight="900">FABLE</text>
+</svg>

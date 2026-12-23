@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05131c"/>
+      <stop offset="50%" stop-color="#0a2d28"/>
+      <stop offset="100%" stop-color="#041118"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#22e59b" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#040d0a" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#spot)"/>
+  <!-- Stadium floodlight beams -->
+  <polygon points="80,0 140,0 320,560 220,560" fill="rgba(255,255,255,0.06)"/>
+  <polygon points="460,0 520,0 380,560 280,560" fill="rgba(255,255,255,0.06)"/>
+  <!-- Pitch perspective lines -->
+  <g stroke="rgba(34,229,155,0.28)" stroke-width="2" fill="none">
+    <ellipse cx="300" cy="520" rx="220" ry="62"/>
+    <line x1="0" y1="520" x2="600" y2="520"/>
+    <line x1="300" y1="458" x2="300" y2="582"/>
+  </g>
+  <!-- Dynamic soccer ball emblem -->
+  <circle cx="300" cy="340" r="108" fill="#0d1b22" stroke="#22e59b" stroke-width="5"/>
+  <polygon points="300,285 338,312 324,358 276,358 262,312" fill="#22e59b"/>
+  <g stroke="#e2fff5" stroke-width="3" fill="none" opacity="0.8">
+    <line x1="300" y1="285" x2="300" y2="232"/>
+    <line x1="338" y1="312" x2="395" y2="290"/>
+    <line x1="262" y1="312" x2="205" y2="290"/>
+    <line x1="324" y1="358" x2="368" y2="415"/>
+    <line x1="276" y1="358" x2="232" y2="415"/>
+  </g>
+  <rect width="600" height="800" fill="url(#fade)"/>
+  <rect x="18" y="18" width="564" height="764" rx="14" fill="none" stroke="rgba(34,229,155,0.34)" stroke-width="2"/>
+  <text x="42" y="704" fill="#22e59b" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">SPORTS · 120 FPS</text>
+  <text x="42" y="748" fill="#ffffff" font-family="system-ui, sans-serif" font-size="45" font-weight="800" letter-spacing="-1">EA SPORTS FC 25</text>
+</svg>
