@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PlayVault — Rent & Stream 24 Famous Games</title>
+  <title>PlayVault — Rent & Stream 74 Famous & Legendary Games</title>
   <meta name="description" content="Instant cloud game rental storefront with accounts, rewards, bundles, flash deals, rent-to-own equity, verified reviews, and playable browser streaming." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +11,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Live Offline / Auto-Save Protection Banner -->
+  <div class="offline-banner" id="offlineBanner" hidden>
+    ⚡ Internet connection interrupted — Your game &amp; progress have been <strong>auto-saved</strong> to PlayVault Cloud Vault!
+  </div>
+
   <!-- Sticky Top Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-inner container">
@@ -31,7 +36,7 @@
           <span class="nav-pill" id="activeRentalsBadge" hidden>0</span>
         </button>
         <button class="nav-link" data-view="account" id="navAccount">Account</button>
-        <button class="nav-link" data-view="admin" id="navAdmin">Admin</button>
+        <button class="nav-link" data-view="admin" id="navAdmin" hidden>🛡 Admin</button>
         <a href="#bundles" class="nav-link" data-scroll="bundles">Bundles</a>
         <a href="#memberships" class="nav-link" data-scroll="memberships">Plans</a>
       </nav>
@@ -48,6 +53,11 @@
         <button class="server-status" id="openSpeedTestBtn" title="Run Cloud Latency & Speed Test">
           <span class="pulse-dot"></span>
           <span class="mono" id="navPingText">11ms</span>
+        </button>
+
+        <button class="icon-nav-btn" id="openNotifBtn" title="Game Updates & Notifications">
+          🔔
+          <span class="mini-badge" id="notifBadge">4</span>
         </button>
 
         <button class="icon-nav-btn" id="openWishlistNavBtn" title="Wishlist">
@@ -78,8 +88,8 @@
         </select>
 
         <button class="account-pill" id="accountPillBtn" title="Account & Switch Profile">
-          <span class="acc-avatar" id="navAvatar">👑</span>
-          <span class="acc-name" id="navAccountName">alexm_pro</span>
+          <span class="acc-avatar" id="navAvatar">🛡️</span>
+          <span class="acc-name" id="navAccountName">admin</span>
         </button>
       </div>
     </div>
@@ -143,7 +153,7 @@
       <section class="metrics-strip">
         <div class="container metrics-grid">
           <div class="metric-item">
-            <span class="metric-value mono">24</span>
+            <span class="metric-value mono">74</span>
             <span class="metric-label">World-Famous AAA Titles</span>
           </div>
           <div class="metric-item">
@@ -157,6 +167,40 @@
           <div class="metric-item">
             <span class="metric-value mono">VAULT10</span>
             <span class="metric-label">Redeem $10 Gift Code</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform Rules & Guarantees Strip (Mandatory Policies) -->
+      <section class="rules-strip" id="rules">
+        <div class="container rules-grid">
+          <div class="rule-card">
+            <span class="rule-icon">💻</span>
+            <div>
+              <strong>PC &amp; Laptop Only</strong>
+              <small>All games run exclusively on computers and laptops (Windows / macOS / Linux).</small>
+            </div>
+          </div>
+          <div class="rule-card">
+            <span class="rule-icon">☁️</span>
+            <div>
+              <strong>Auto-Save on Disconnect</strong>
+              <small>If internet drops, your game &amp; progress auto-save instantly so nothing is lost.</small>
+            </div>
+          </div>
+          <div class="rule-card">
+            <span class="rule-icon">♾️</span>
+            <div>
+              <strong>Lifetime Ownership Option</strong>
+              <small>Rent flexibly OR buy any game once to own and stream it forever.</small>
+            </div>
+          </div>
+          <div class="rule-card">
+            <span class="rule-icon">🔒</span>
+            <div>
+              <strong>Non-Refundable Payments</strong>
+              <small>All rentals, lifetime purchases, and donations are final &amp; non-refundable.</small>
+            </div>
           </div>
         </div>
       </section>
@@ -190,12 +234,13 @@
         <div class="container">
           <div class="section-header-row">
             <div>
-              <h2 class="section-title">Browse All 24 Famous Games</h2>
+              <h2 class="section-title">Browse All 74 Famous Games</h2>
               <p class="section-sub">Filter by genre, price, co-op, ray tracing, or compare up to 3 games side by side.</p>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-ghost btn-sm" id="surpriseMeBtn" title="Pick a random legendary game">🎰 Surprise Me</button>
               <button class="btn btn-secondary btn-sm" id="openQuizBtn">🎲 Help Me Pick</button>
-              <div class="catalog-counter mono" id="catalogCounter">Showing 24 games</div>
+              <div class="catalog-counter mono" id="catalogCounter">Showing 74 games</div>
             </div>
           </div>
 
@@ -237,6 +282,7 @@
           <!-- Smart Quick-Tag Pills (Steam Style) -->
           <div class="smart-filters" id="smartFilters">
             <button class="smart-pill" data-smart="sale">🔥 On Sale</button>
+            <button class="smart-pill" data-smart="classics">🏆 Classics</button>
             <button class="smart-pill" data-smart="coop">👥 Co-Op / Multi</button>
             <button class="smart-pill" data-smart="rayTracing">✨ Ray Tracing</button>
             <button class="smart-pill" data-smart="fps120">⚡ 120 FPS</button>
@@ -248,6 +294,9 @@
 
           <!-- Game Cards Grid -->
           <div class="games-grid" id="gamesGrid"></div>
+          <div class="load-more-wrap" id="loadMoreWrap" hidden>
+            <button class="btn btn-secondary btn-lg" id="loadMoreBtn">Show More Games</button>
+          </div>
 
           <!-- Empty State -->
           <div class="empty-state" id="catalogEmpty" hidden>
@@ -255,6 +304,15 @@
             <h3>No games match your filters</h3>
             <p>Try clearing your search term, raising the max price slider, or switching to all genres.</p>
             <button class="btn btn-secondary" id="resetFiltersBtn">Reset All Filters</button>
+          </div>
+
+          <!-- Recently Viewed Strip -->
+          <div class="recent-wrap" id="recommendedWrap">
+            <div class="recent-header">
+              <h3>✨ Recommended For You</h3>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-dim)">Based on your genres &amp; wishlist</span>
+            </div>
+            <div class="recent-strip" id="recommendedStrip"></div>
           </div>
 
           <!-- Recently Viewed Strip -->
@@ -397,6 +455,13 @@
             </div>
           </div>
 
+          <div class="lib-filter-tabs" id="libFilterTabs">
+            <button class="genre-chip active" data-libfilter="all">All</button>
+            <button class="genre-chip" data-libfilter="owned">♾ Owned Forever</button>
+            <button class="genre-chip" data-libfilter="active">Active Rentals</button>
+            <button class="genre-chip" data-libfilter="expired">Expired</button>
+          </div>
+
           <div id="activeRentalsGrid" class="rentals-grid"></div>
 
           <div class="empty-state" id="libraryEmpty" hidden>
@@ -462,6 +527,7 @@
             <button class="acc-tab" data-acctab="equity">Rent-to-Own Equity</button>
             <button class="acc-tab" data-acctab="gifts">Gift Cards &amp; Redeem</button>
             <button class="acc-tab" data-acctab="gallery">Gallery &amp; Trophies</button>
+            <button class="acc-tab" data-acctab="community">Friends &amp; Community</button>
             <button class="acc-tab" data-acctab="settings">Profile &amp; Theme</button>
             <button class="acc-tab" data-acctab="orders">Receipts &amp; Devices</button>
           </div>
@@ -531,15 +597,34 @@
         <h4>Tools &amp; Demo</h4>
         <button class="footer-link-btn" id="footerOpenAccount">Account &amp; Rewards</button>
         <button class="footer-link-btn" id="footerOpenSpeedTest">Cloud Ping Speed Test</button>
+        <button class="footer-link-btn" id="footerDonateBtn">♥ Support / Donate</button>
         <button class="footer-link-btn" id="footerOpenCmd">Quick Search (Ctrl+K)</button>
         <button class="footer-link-btn" id="footerResetDemo">Reset All Demo Data</button>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 PlayVault Cloud Rentals v2.0 (Interactive Prototype).</span>
+      <span>© 2026 PlayVault · PC &amp; Laptop Only · Auto-Save Protection · All Payments Non-Refundable.</span>
       <span class="mono">Game titles belong to their respective publishers · Vector steelbook art</span>
     </div>
   </footer>
+
+  <!-- ==================== REALISTIC CHECKOUT & RECEIPT MODAL ==================== -->
+  <div class="modal-backdrop" id="checkoutModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-md">
+      <button class="modal-close" id="closeCheckoutModal" aria-label="Close checkout modal">×</button>
+      <div id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GAME UPDATES & NOTIFICATIONS MODAL ==================== -->
+  <div class="modal-backdrop" id="notifModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-md">
+      <button class="modal-close" id="closeNotifModal" aria-label="Close notifications">×</button>
+      <span class="eyebrow-pill">Steam-Style Feed</span>
+      <h2 class="modal-heading">Game Updates &amp; Notifications</h2>
+      <div id="notifListBody"></div>
+    </div>
+  </div>
 
   <!-- ==================== GAME DETAILS, REVIEWS & RENTAL MODAL ==================== -->
   <div class="modal-backdrop" id="gameModal" hidden aria-modal="true" role="dialog">
@@ -686,6 +771,7 @@
           <option value="1440p · 120 FPS">1440p · 120 FPS</option>
           <option value="1080p · 60 FPS">1080p · 60 FPS</option>
         </select>
+        <button class="stream-icon-btn" id="streamSimDropBtn" title="Test Auto-Save on Disconnect">⚡</button>
         <button class="stream-icon-btn" id="streamExtendBtn" title="Add +1 Hour mid-stream">+1h</button>
         <button class="stream-icon-btn" id="streamShotBtn" title="Capture Screenshot to Gallery">📸</button>
         <button class="stream-icon-btn" id="streamTouchBtn" title="Toggle Mobile Touch Pad">🎮</button>
@@ -754,6 +840,7 @@
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="legendary-games.js"></script>
   <script src="i18n.js"></script>
   <script src="player.js"></script>
   <script src="app.js"></script>

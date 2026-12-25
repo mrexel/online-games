@@ -691,6 +691,15 @@ const CloudPlayer = (() => {
   }
 
   // Bind player controls
+  document.getElementById('streamSimDropBtn').addEventListener('click', () => {
+    const banner = document.getElementById('offlineBanner');
+    if (banner) banner.hidden = false;
+    if (onExitCallback) onExitCallback(0.1, 1);
+    playTone(220, 0.14, 'sawtooth', 0.05);
+    if (banner) {
+      setTimeout(() => { banner.hidden = true; }, 4000);
+    }
+  });
   document.getElementById('streamExtendBtn').addEventListener('click', () => {
     if (onExtendCallback && activeRentalId) onExtendCallback(activeRentalId);
   });

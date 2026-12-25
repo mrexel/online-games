@@ -1,0 +1,100 @@
+// PlayVault — 50 Legendary Classic & Hit Games (Verified Steam CDN Covers)
+// Loaded after data.js and appended directly into GAMES_CATALOG
+
+(() => {
+  const RAW = [
+    // [id, title, studio, genre, year, appId, rating, meta, p3, day, wk, buy, sale, coop, rt, fps120, size, players, mini, accent, syn]
+    ['cs2', 'Counter-Strike 2', 'Valve', 'Shooter', 2023, 730, 4.8, 86, 1.49, 2.49, 6.99, 19.99, 0, true, false, true, '55 GB', '5v5 Competitive', 'shooter', '#f59e0b', 'The world’s most iconic tactical shooter upgraded to Source 2 with sub-tick precision on low-latency cloud rigs.'],
+    ['dota-2', 'Dota 2', 'Valve', 'Strategy', 2013, 570, 4.7, 90, 0.99, 1.99, 4.99, 14.99, 0, true, false, true, '50 GB', '5v5 MOBA', 'arena', '#ef4444', 'Every hero free. Play the legendary competitive strategy arena smoothly on any everyday laptop or MacBook.'],
+    ['half-life-2', 'Half-Life 2', 'Valve', 'Shooter', 2004, 220, 4.9, 96, 0.99, 1.99, 4.99, 9.99, 30, false, false, true, '7 GB', 'Single Player', 'shooter', '#fb923c', 'Gordon Freeman’s timeless sci-fi masterpiece that revolutionized physics, storytelling, and FPS design forever.'],
+    ['portal-2', 'Portal 2', 'Valve', 'Co-Op', 2011, 620, 4.9, 95, 1.29, 2.29, 5.99, 9.99, 25, true, false, false, '12 GB', '1–2 Players Co-op', 'arena', '#38bdf8', 'Hilarious mind-bending puzzle classic with both an unforgettable solo campaign and a legendary 2-player co-op mode.'],
+    ['portal', 'Portal', 'Valve', 'Action', 2007, 400, 4.9, 90, 0.99, 1.49, 3.99, 9.99, 0, false, true, false, '4 GB', 'Single Player', 'arena', '#22d3ee', 'Short, brilliant, iconic — bend space with the Portal Gun inside Aperture Science’s eerie testing chambers.'],
+    ['left-4-dead-2', 'Left 4 Dead 2', 'Valve', 'Horror', 2009, 550, 4.9, 89, 1.29, 1.99, 4.99, 9.99, 30, true, false, true, '14 GB', '1–4 Squad Co-op', 'shooter', '#22c55e', 'The gold standard for chaotic 4-player zombie survival nights with friends. Zero downloads, instant squad launch.'],
+    ['terraria', 'Terraria', 'Re-Logic', 'Sandbox', 2011, 105600, 4.9, 83, 0.99, 1.79, 4.49, 9.99, 0, true, false, false, '1 GB', '1–8 Co-op', 'arena', '#10b981', 'Dig, fight, explore, build! Over 4,000 items, epic bosses, and endless replayability in a beloved pixel classic.'],
+    ['stardew-valley', 'Stardew Valley', 'ConcernedApe', 'Sandbox', 2016, 413150, 4.9, 89, 0.99, 1.79, 4.99, 14.99, 0, true, false, false, '1 GB', '1–4 Co-op Farm', 'arena', '#eab308', 'Inherit your grandfather’s old farm plot and build a cozy dream life with friends — perfect chill weekend rental.'],
+    ['ets-2', 'Euro Truck Simulator 2', 'SCS Software', 'Racing', 2012, 227300, 4.9, 79, 1.49, 2.49, 6.99, 19.99, 20, true, false, false, '26 GB', '1–8 Convoy', 'racer', '#f59e0b', 'Cruise across iconic European highways hauling cargo in Convoy multiplayer with wheel or keyboard support.'],
+    ['sekiro', 'Sekiro: Shadows Die Twice', 'FromSoftware', 'Action', 2019, 814380, 4.9, 90, 2.49, 4.49, 12.99, 59.99, 25, false, false, true, '25 GB', 'Single Player', 'arena', '#ef4444', 'Game of the Year shinobi duel masterpiece. Stream crisp sword-parrying combat with ultra-low cloud input lag.'],
+    ['dark-souls-3', 'Dark Souls III', 'FromSoftware', 'RPG', 2016, 374320, 4.9, 89, 2.29, 3.99, 11.99, 59.99, 30, true, false, false, '25 GB', '1–4 Co-op / PvP', 'arena', '#f97316', 'Explore a haunting dying kingdom in the climactic chapter of the legendary Dark Souls trilogy.'],
+    ['skyrim', 'The Elder Scrolls V: Skyrim SE', 'Bethesda', 'RPG', 2016, 489830, 4.9, 94, 1.99, 3.49, 9.99, 39.99, 35, false, false, false, '15 GB', 'Single Player', 'arena', '#cbd5e1', 'Slay dragons, join guilds, and explore a vast northern realm in the most celebrated fantasy RPG of a generation.'],
+    ['fallout-4', 'Fallout 4', 'Bethesda', 'RPG', 2015, 377160, 4.6, 87, 1.79, 2.99, 8.99, 19.99, 25, false, false, false, '35 GB', 'Single Player', 'shooter', '#38bdf8', 'Rebuild the Commonwealth after nuclear fallout. Craft power armor, explore vaults, and shape the wasteland.'],
+    ['doom-eternal', 'DOOM Eternal', 'id Software', 'Shooter', 2020, 782330, 4.9, 88, 2.29, 3.99, 10.99, 39.99, 30, true, true, true, '80 GB', '1–3 Battlemode', 'shooter', '#ef4444', 'Blistering 120 FPS demonic arena FPS fury backed by one of the greatest metal soundtracks in gaming.'],
+    ['hollow-knight', 'Hollow Knight', 'Team Cherry', 'Action', 2017, 367520, 4.9, 90, 1.29, 2.29, 5.99, 14.99, 0, false, false, true, '9 GB', 'Single Player', 'arena', '#94a3b8', 'Forge your own path through the haunting hand-drawn subterranean kingdom of Hallownest.'],
+    ['hades', 'Hades', 'Supergiant Games', 'Action', 2020, 1145360, 4.9, 93, 1.49, 2.49, 6.99, 24.99, 0, false, false, true, '15 GB', 'Single Player', 'arena', '#f43f5e', 'Defy the god of the dead and hack-and-slash out of the Underworld in this award-winning roguelike masterpiece.'],
+    ['cuphead', 'Cuphead', 'Studio MDHR', 'Co-Op', 2017, 268910, 4.8, 88, 1.49, 2.49, 6.99, 19.99, 20, true, false, false, '4 GB', '1–2 Local Co-op', 'shooter', '#facc15', 'Classic 1930s hand-drawn cartoon aesthetics paired with thrilling run-and-gun boss battles.'],
+    ['mhw', 'Monster Hunter: World', 'Capcom', 'Action', 2018, 582010, 4.8, 90, 1.99, 3.49, 9.99, 29.99, 25, true, false, true, '52 GB', '1–4 Co-op Hunt', 'arena', '#fb923c', 'Track and battle colossal monsters across lush ecosystems solo or with up to 3 friends online.'],
+    ['days-gone', 'Days Gone', 'Bend Studio', 'Open World', 2021, 1259420, 4.7, 76, 1.99, 3.49, 9.99, 49.99, 30, false, false, true, '70 GB', 'Single Player', 'racer', '#64748b', 'Ride your drifter bike across a brutal Pacific Northwest crawling with massive Freaker hordes.'],
+    ['horizon-zd', 'Horizon Zero Dawn', 'Guerrilla', 'Open World', 2020, 1151640, 4.8, 84, 1.99, 3.49, 9.99, 49.99, 0, false, false, true, '72 GB', 'Single Player', 'shooter', '#38bdf8', 'Hunt towering robotic beasts with bow and traps as Aloy uncovers the forgotten secrets of Earth’s past.'],
+    ['detroit', 'Detroit: Become Human', 'Quantic Dream', 'Action', 2020, 1222140, 4.9, 80, 1.99, 3.49, 9.99, 39.99, 20, false, false, false, '60 GB', 'Single Player', 'arena', '#22d3ee', 'Interactive sci-fi drama where every choice dramatically branches the fate of androids and humanity.'],
+    ['control', 'Control Ultimate Edition', 'Remedy', 'Action', 2020, 870780, 4.7, 85, 1.79, 2.99, 8.99, 39.99, 35, false, true, true, '42 GB', 'Single Player', 'shooter', '#ef4444', 'Wield telekinetic powers inside a shifting paranormal skyscraper in full ray-traced glory.'],
+    ['metro-exodus', 'Metro Exodus', '4A Games', 'Shooter', 2019, 412020, 4.8, 85, 1.99, 3.49, 9.99, 29.99, 30, false, true, true, '78 GB', 'Single Player', 'shooter', '#7dd3fc', 'Flee the ruins of the Moscow Metro on a gripping continent-spanning journey across post-apocalyptic Russia.'],
+    ['subnautica', 'Subnautica', 'Unknown Worlds', 'Sandbox', 2018, 264710, 4.9, 87, 1.49, 2.49, 6.99, 29.99, 0, false, false, false, '20 GB', 'Single Player', 'arena', '#06b6d4', 'Descend into the depths of an awe-inspiring alien ocean world filled with wonder, crafting, and terror.'],
+    ['rust', 'Rust', 'Facepunch Studios', 'Sandbox', 2018, 252490, 4.5, 69, 1.99, 3.49, 9.99, 39.99, 0, true, false, true, '35 GB', 'Multiplayer PvP', 'shooter', '#ea580c', 'Survive hunger, wildlife, and rival players in the internet’s fiercest open-world survival sandbox.'],
+    ['mk-11', 'Mortal Kombat 11', 'NetherRealm', 'Fighting', 2019, 976310, 4.7, 82, 1.79, 2.99, 8.99, 49.99, 40, true, false, true, '115 GB', '1–2 Versus', 'arena', '#f59e0b', 'Bone-crunching fatalities and iconic roster matchups — perfect instant couch night fight game.'],
+    ['sf-6', 'Street Fighter 6', 'Capcom', 'Fighting', 2023, 1364780, 4.8, 92, 2.29, 3.99, 11.99, 59.99, 20, true, false, true, '60 GB', '1–2 Versus / Ranked', 'arena', '#a855f7', 'Crisp next-gen Drive System combat and rollback netcode tuned for competitive low-ping cloud play.'],
+    ['assetto-corsa', 'Assetto Corsa', 'Kunos Simulazioni', 'Racing', 2014, 244210, 4.8, 85, 1.49, 2.49, 6.99, 19.99, 25, true, false, true, '40 GB', 'Multiplayer Sim', 'racer', '#ef4444', 'Legendary laser-scanned track simulator built for pure driving physics and drifting nights.'],
+    ['farming-sim-22', 'Farming Simulator 22', 'GIANTS Software', 'Sandbox', 2021, 1248130, 4.7, 76, 1.49, 2.49, 6.99, 29.99, 0, true, false, false, '45 GB', '1–16 Co-op', 'racer', '#22c55e', 'Operate authentic tractors, harvesters, and seasonal crops solo or with friends online.'],
+    ['beamng', 'BeamNG.drive', 'BeamNG', 'Racing', 2015, 284160, 4.9, 86, 1.49, 2.49, 6.99, 24.99, 0, true, false, true, '45 GB', 'Physics Sandbox', 'racer', '#fb923c', 'Unmatched soft-body vehicle physics sandbox — crash, race, and stunt without stressing your CPU.'],
+    ['payday-2', 'PAYDAY 2', 'Starbreeze', 'Co-Op', 2013, 218620, 4.6, 79, 1.29, 1.99, 4.99, 9.99, 30, true, false, false, '85 GB', '1–4 Heist Co-op', 'shooter', '#38bdf8', 'Plan and execute high-stakes bank heists with a 4-player crew across dozens of classic jobs.'],
+    ['no-mans-sky', "No Man's Sky", 'Hello Games', 'Open World', 2016, 275850, 4.7, 83, 1.99, 3.49, 9.99, 59.99, 25, true, false, true, '20 GB', '1–32 Explorers', 'racer', '#22d3ee', 'Explore an infinite procedurally generated universe of planets, starships, and bases with friends.'],
+    ['garrys-mod', "Garry's Mod", 'Facepunch Studios', 'Sandbox', 2006, 4000, 4.9, 87, 0.99, 1.49, 3.99, 9.99, 0, true, false, true, '8 GB', 'Multiplayer Modes', 'arena', '#3b82f6', 'The timeless physics playground powering Prop Hunt, TTT, DarkRP, and endless hilarious nights.'],
+    ['gta-sa', 'GTA: San Andreas – Definitive', 'Rockstar Games', 'Open World', 2021, 1547000, 4.6, 93, 1.49, 2.49, 6.99, 19.99, 20, false, false, false, '19 GB', 'Single Player', 'racer', '#22c55e', 'Return to Grove Street as CJ across Los Santos, San Fierro, and Las Venturas in upgraded visuals.'],
+    ['bioshock-inf', 'BioShock Infinite', 'Irrational Games', 'Shooter', 2013, 8870, 4.8, 94, 1.49, 2.49, 6.99, 29.99, 30, false, false, false, '20 GB', 'Single Player', 'shooter', '#38bdf8', 'Soar through the floating sky-city of Columbia in one of gaming’s most unforgettable story shooters.'],
+    ['tomb-raider', 'Tomb Raider GOTY', 'Crystal Dynamics', 'Action', 2013, 203160, 4.8, 86, 1.29, 2.29, 5.99, 19.99, 35, false, false, false, '12 GB', 'Single Player', 'shooter', '#f97316', 'Lara Croft’s gripping survival origin story packed with cinematic action, stealth, and ancient tombs.'],
+    ['hitman-woa', 'HITMAN World of Assassination', 'IO Interactive', 'Action', 2021, 1659040, 4.9, 87, 2.29, 3.99, 10.99, 69.99, 20, false, true, true, '70 GB', 'Single Player', 'shooter', '#ef4444', 'Become Agent 47 across the entire trilogy of globe-trotting stealth sandboxes and creative contracts.'],
+    ['arkham-knight', 'Batman: Arkham Knight', 'Rocksteady', 'Action', 2015, 208650, 4.8, 87, 1.79, 2.99, 8.99, 19.99, 30, false, false, false, '55 GB', 'Single Player', 'racer', '#64748b', 'Glide across rain-soaked Gotham and tear through streets in the Batmobile in the epic finale.'],
+    ['dying-light', 'Dying Light', 'Techland', 'Horror', 2015, 239140, 4.8, 87, 1.49, 2.49, 6.99, 29.99, 35, true, false, true, '40 GB', '1–4 Co-op', 'arena', '#eab308', 'Rooftop parkour by day, terrifying zombie hunts by night — even better with 4-player co-op.'],
+    ['mass-effect-le', 'Mass Effect Legendary Edition', 'BioWare', 'RPG', 2021, 1328670, 4.9, 90, 2.29, 3.99, 11.99, 59.99, 30, false, false, true, '120 GB', 'Single Player', 'shooter', '#38bdf8', 'All three iconic sci-fi RPG epics remastered into one unforgettable galactic saga.'],
+    ['borderlands-2', 'Borderlands 2', 'Gearbox', 'Shooter', 2012, 49520, 4.8, 89, 1.29, 1.99, 4.99, 19.99, 25, true, false, false, '15 GB', '1–4 Co-op Looter', 'shooter', '#facc15', 'Billions of guns, hilarious writing, and classic 4-player co-op looter-shooter mayhem.'],
+    ['tf2', 'Team Fortress 2', 'Valve', 'Shooter', 2007, 440, 4.9, 92, 0.99, 1.49, 3.99, 9.99, 0, true, false, true, '25 GB', '12v12 Class FPS', 'shooter', '#f97316', 'Nine unforgettable classes and endless team comedy in one of the greatest shooters ever made.'],
+    ['ark-se', 'ARK: Survival Evolved', 'Studio Wildcard', 'Sandbox', 2017, 346110, 4.4, 70, 1.79, 2.99, 8.99, 14.99, 25, true, false, false, '160 GB', 'Multiplayer Tribes', 'arena', '#10b981', 'Tame dinosaurs, build fortresses, and conquer massive islands — skip the gigantic 160 GB download!'],
+    ['valheim', 'Valheim', 'Iron Gate', 'Co-Op', 2021, 892970, 4.9, 85, 1.49, 2.49, 6.99, 19.99, 0, true, false, false, '2 GB', '1–10 Co-op Vikings', 'arena', '#22d3ee', 'Brutal Viking survival and longship exploration forged for unforgettable co-op adventures.'],
+    ['the-forest', 'The Forest', 'Endnight Games', 'Horror', 2018, 242760, 4.8, 83, 1.29, 2.29, 5.99, 19.99, 20, true, false, false, '6 GB', '1–8 Survival Co-op', 'arena', '#991b1b', 'Crash-land on a mysterious cannibal island and build defenses to survive the night with friends.'],
+    ['outlast', 'Outlast', 'Red Barrels', 'Horror', 2013, 238320, 4.7, 80, 1.29, 1.99, 4.99, 19.99, 25, false, false, false, '5 GB', 'Single Player', 'arena', '#22c55e', 'Armed with only a night-vision camcorder, escape Mount Massive Asylum alive.'],
+    ['phasmophobia', 'Phasmophobia', 'Kinetic Games', 'Horror', 2020, 739630, 4.8, 82, 1.49, 2.49, 6.99, 19.99, 0, true, false, false, '22 GB', '1–4 Ghost Hunt', 'shooter', '#64748b', 'Grab EMF readers and spirit boxes to hunt haunted houses with friends over live voice chat.'],
+    ['dead-by-daylight', 'Dead by Daylight', 'Behaviour', 'Horror', 2016, 381210, 4.5, 76, 1.49, 2.49, 6.99, 19.99, 25, true, false, true, '50 GB', '4v1 Asymmetric', 'arena', '#ef4444', 'Iconic 4v1 hide-and-seek horror starring legendary slashers from film and gaming.'],
+    ['cities-skylines', 'Cities: Skylines', 'Colossal Order', 'Strategy', 2015, 255710, 4.8, 85, 1.49, 2.49, 6.99, 29.99, 30, false, false, false, '14 GB', 'Single Player', 'arena', '#38bdf8', 'Design sprawling living metropolises with complex traffic and transit powered by cloud CPUs.'],
+    ['factorio', 'Factorio', 'Wube Software', 'Strategy', 2020, 427520, 4.9, 90, 1.49, 2.49, 6.99, 35.00, 0, true, false, false, '4 GB', '1–64 Co-op Factory', 'arena', '#f59e0b', 'Automate gigantic interconnected factories on an alien world — endlessly addictive classic.']
+  ];
+
+  const extras = RAW.map(([id, title, studio, genre, releaseYear, appId, rating, metacritic, basePrice3h, dayPrice, weekPrice, buyPrice, salePct, coop, rayTracing, fps120, sizeSaved, players, miniGame, accent, synopsis]) => ({
+    id,
+    title,
+    studio,
+    genre,
+    tags: [genre, releaseYear <= 2018 ? 'Classic' : 'Hit', coop ? 'Co-op' : 'Solo'],
+    rating,
+    metacritic,
+    releaseYear,
+    basePrice3h,
+    dayPrice,
+    weekPrice,
+    buyPrice,
+    salePct,
+    coop,
+    rayTracing,
+    fps120,
+    image: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/library_600x900.jpg`,
+    fallbackImage: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`,
+    platforms: coop ? ['Cloud PC', 'Xbox Cloud'] : ['Cloud PC', 'PS5 Stream'],
+    resolution: fps120 ? '1440p · 120 FPS' : '4K · 60 FPS HDR',
+    sizeSaved,
+    players,
+    rigsAvailable: 18 + (appId % 14),
+    rigsTotal: 32,
+    pingMs: 9 + (appId % 6),
+    featured: false,
+    featuredTag: null,
+    miniGame,
+    accent,
+    synopsis,
+    highlights: [
+      `Classic legendary title — zero ${sizeSaved} download needed`,
+      fps120 ? 'High-refresh 120 FPS low-latency cloud nodes' : 'Crisp HDR cloud streaming on any device',
+      'Full Rent-to-Own equity & Cloud Save Vault included'
+    ]
+  }));
+
+  if (typeof GAMES_CATALOG !== 'undefined') {
+    GAMES_CATALOG.push(...extras);
+  }
+})();

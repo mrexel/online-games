@@ -1121,115 +1121,55 @@ const FAQS = [
   }
 ];
 
-// Pre-seeded realistic accounts users can switch between or sign into
+const GAME_UPDATES = [
+  { id: 'upd-1', game: 'Cyberpunk 2077', version: 'v2.21 Hotfix', note: 'Improved RTX 4090 path-tracing frame pacing and ultra-wide HUD scaling.', time: '2h ago' },
+  { id: 'upd-2', game: 'Elden Ring', version: 'Patch 1.16', note: 'Updated Shadow of the Erdtree boss balance & faster cloud save sync.', time: '6h ago' },
+  { id: 'upd-3', game: 'Counter-Strike 2', version: 'Sub-Tick Update', note: 'Lowered cloud edge jitter by 3ms on EU-West and Asia-SG nodes.', time: '1d ago' },
+  { id: 'upd-4', game: 'Grand Theft Auto V', version: 'Enhanced RT Build', note: 'Pre-patched with zero download — ready for instant PC browser launch.', time: '2d ago' }
+];
+
+const SEED_COMMUNITY_POSTS = [
+  { id: 'post-1', user: 'admin', avatar: '🛡️', text: 'Welcome to PlayVault! Remember: all games are PC & Laptop only, progress auto-saves if your internet disconnects, and all payments are non-refundable.', game: 'PlayVault Announcement', likes: 42, time: 'Just now' }
+];
+
+const SEED_FRIENDS = [
+  { gamertag: 'shadow_uz', name: 'Timur R.', avatar: '🎯', status: 'In-Game · CS2', online: true },
+  { gamertag: 'nova_gg', name: 'Alina K.', avatar: '🚀', status: 'Online · Browsing Store', online: true },
+  { gamertag: 'cyber_fox', name: 'Bekzod A.', avatar: '🦊', status: 'Offline · Last seen 4h ago', online: false }
+];
+
+// Single administrator account ONLY — all previous demo accounts removed
 function createSeedAccounts() {
-  const now = Date.now();
   return [
     {
-      id: 'acc-alex',
-      name: 'Alex Mercer',
-      gamertag: 'alexm_pro',
-      email: 'alex@playvault.demo',
-      password: 'demo',
-      avatar: '👑',
-      region: 'us-east',
-      wallet: 42.50,
-      points: 1840,
-      membership: { id: 'pro', name: 'Pro Gamer', discountPct: 25, billing: 'annual' },
-      wishlist: ['black-myth-wukong', 'ghost-of-tsushima', 'baldurs-gate-3'],
-      claimedFreeTrial: false,
-      equity: { 'elden-ring': 17.99, 'cyberpunk-2077': 11.98, 'gta-v': 4.99 },
-      totalMinutesPlayed: 245,
-      controllerPref: 'Xbox Wireless',
-      notifications: { priceDrops: true, timerAlerts: true, weeklyFree: true },
-      rentals: [
-        {
-          id: 'RNT-PRO1',
-          gameId: 'cyberpunk-2077',
-          planId: 'day',
-          planLabel: '24 Hours',
-          addons: ['RTX 4090 Ultra Rig'],
-          startedAt: now - 2 * 3600 * 1000,
-          expiresAt: now + 22 * 3600 * 1000,
-          paid: 5.61
-        },
-        {
-          id: 'RNT-PRO2',
-          gameId: 'elden-ring',
-          planId: 'week',
-          planLabel: '7 Days',
-          addons: ['Cloud Save Vault'],
-          startedAt: now - 24 * 3600 * 1000,
-          expiresAt: now + 144 * 3600 * 1000,
-          paid: 14.24
-        }
-      ],
-      orders: [
-        { orderId: 'PV-884120', title: 'Cyberpunk 2077', duration: '24 Hours', total: 5.61, date: 'Dec 22, 2026' },
-        { orderId: 'PV-883904', title: 'Elden Ring', duration: '7 Days', total: 14.24, date: 'Dec 21, 2026' }
-      ],
-      devices: [
-        { name: 'Chrome · Windows 11 Desktop', location: 'New York, US', status: 'Active Now' },
-        { name: 'Safari · iPad Pro M4', location: 'New York, US', status: 'Last seen 3h ago' }
-      ]
-    },
-    {
-      id: 'acc-maya',
-      name: 'Maya Chen',
-      gamertag: 'maya_plays',
-      email: 'maya@playvault.demo',
-      password: 'demo',
-      avatar: '🦊',
-      region: 'asia-sg',
-      wallet: 18.00,
-      points: 620,
-      membership: { id: 'casual', name: 'Casual Pass', discountPct: 10, billing: 'monthly' },
-      wishlist: ['hogwarts-legacy', 'it-takes-two', 'minecraft'],
-      claimedFreeTrial: false,
-      equity: { 'forza-horizon-5': 4.49 },
-      totalMinutesPlayed: 95,
-      controllerPref: 'DualSense PS5',
-      notifications: { priceDrops: true, timerAlerts: true, weeklyFree: false },
-      rentals: [
-        {
-          id: 'RNT-MAY1',
-          gameId: 'forza-horizon-5',
-          planId: 'day',
-          planLabel: '24 Hours',
-          addons: [],
-          startedAt: now - 3600 * 1000,
-          expiresAt: now + 23 * 3600 * 1000,
-          paid: 4.04
-        }
-      ],
-      orders: [
-        { orderId: 'PV-881210', title: 'Forza Horizon 5', duration: '24 Hours', total: 4.04, date: 'Dec 22, 2026' }
-      ],
-      devices: [
-        { name: 'Edge · MacBook Air M3', location: 'Singapore, SG', status: 'Active Now' }
-      ]
-    },
-    {
-      id: 'acc-guest',
-      name: 'Guest Player',
-      gamertag: 'guest_pv',
-      email: 'guest@playvault.demo',
-      password: 'demo',
-      avatar: '🎮',
+      id: 'acc-admin',
+      name: 'Administrator',
+      gamertag: 'admin',
+      role: 'admin',
+      email: 'admin@playvault.gg',
+      phone: '+998 90 000 00 00',
+      password: 'admin',
+      avatar: '🛡️',
+      bio: 'PlayVault Platform Administrator. Manage games, flash sales, promo codes & rules.',
       region: 'eu-west',
-      wallet: 25.00,
-      points: 250,
-      membership: null,
-      wishlist: [],
+      wallet: 100.00,
+      points: 2500,
+      membership: { id: 'ultimate', name: 'Ultimate Vault', discountPct: 50, billing: 'admin' },
+      wishlist: ['elden-ring', 'black-myth-wukong', 'cyberpunk-2077'],
       claimedFreeTrial: false,
       equity: {},
+      ownedGames: [], // Lifetime Ownership permanent licenses
+      playtimeByGame: {}, // { [gameId]: minutes }
+      friends: structuredClone(SEED_FRIENDS),
       totalMinutesPlayed: 0,
       controllerPref: 'Mouse & Keyboard',
       notifications: { priceDrops: true, timerAlerts: true, weeklyFree: true },
       rentals: [],
       orders: [],
+      screenshots: [],
+      achievements: ['first-stream'],
       devices: [
-        { name: 'This Browser Session', location: 'Frankfurt, EU', status: 'Active Now' }
+        { name: 'Admin Desktop · PC Browser', location: 'Primary Admin Console', status: 'Active Now' }
       ]
     }
   ];

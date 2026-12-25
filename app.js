@@ -2,9 +2,11 @@
 // Compare, Reviews, Rewards, Equity, Gift Codes, Speed Test & Cmd+K
 
 (() => {
-  const STORAGE_KEY = 'playvault_state_v2';
+  const STORAGE_KEY = 'playvault_state_v3';
 
   function createDefaultStore() {
+    // Wipe legacy v1/v2 account stores cleanly so only the single admin account remains
+    try { localStorage.removeItem('playvault_state_v1'); localStorage.removeItem('playvault_state_v2'); } catch (_) {}
     const accounts = createSeedAccounts();
     return {
       accounts,
@@ -15,6 +17,7 @@
       promoCode: null,
       recentlyViewed: [],
       reviews: structuredClone(SEED_REVIEWS),
+      communityPosts: structuredClone(SEED_COMMUNITY_POSTS),
       giftCodes: structuredClone(SEED_GIFT_CODES),
       redeemedGifts: {}, // { [accountId]: [code] }
       dealEndsAt: Date.now() + (11 * 3600 + 42 * 60 + 18) * 1000,
@@ -83,7 +86,13 @@
   function getRegionObj(regionId) {
     return CLOUD_REGIONS.find(r => r.id === regionId) || CLOUD_REGIONS[0];
   }
+  const isAdmin = () => {
+    const a = acc();
+    return !!(a && a.gamertag === 'admin' && a.role === 'admin');
+  };
+  const isOwnedForever = (gameId) => (acc().ownedGames || []).includes(gameId);
   function isRented(gameId) {
+    if (isOwnedForever(gameId)) return true;
     return acc().rentals.some(r => r.gameId === gameId && (r.isFlex ? (r.remainingMs || 0) > 0 : r.expiresAt > Date.now()));
   }
   function isWished(gameId) {
@@ -133,6 +142,8 @@
   let modalSquadSize = 1;
   let modalAddons = new Set();
   let quizAnswers = {};
+  let visibleCount = 24;
+  let libFilter = 'all';
 
   const featuredGames = GAMES_CATALOG.filter(g => g.featured);
 
@@ -165,6 +176,10 @@
 
   // ===================== NAVIGATION =====================
   function switchView(view) {
+    if (view === 'admin' && !isAdmin()) {
+      toast('🔒 Access Denied: Admin console is restricted to the single "admin" account.', 'error');
+      return;
+    }
     currentView = view;
     document.getElementById('storeView').hidden = view !== 'store';
     document.getElementById('libraryView').hidden = view !== 'library';
@@ -205,6 +220,9 @@
     document.getElementById('navAvatar').textContent = a.avatar;
     document.getElementById('navAccountName').textContent = a.gamertag;
     document.getElementById('navPingText').textContent = `${getRegionObj(a.region).basePing}ms`;
+    // Strictly hide Admin nav button unless signed in as the single admin account
+    const navAdm = document.getElementById('navAdmin');
+    if (navAdm) navAdm.hidden = !isAdmin();
   }
 
   // ===================== HERO CAROUSEL =====================
@@ -346,6 +364,7 @@
       if (plat !== 'all' && !g.platforms.includes(plat)) return false;
       if (getPlanPrice(g, 'quick') > maxPrice + 0.001) return false;
       if (smartFilter === 'sale' && g.salePct <= 0) return false;
+      if (smartFilter === 'classics' && g.releaseYear > 2018) return false;
       if (smartFilter === 'coop' && !g.coop) return false;
       if (smartFilter === 'rayTracing' && !g.rayTracing) return false;
       if (smartFilter === 'fps120' && !g.fps120) return false;
@@ -370,7 +389,19 @@
     const grid = document.getElementById('gamesGrid');
     const empty = document.getElementById('catalogEmpty');
     const t = getT(store.lang || 'en');
-    document.getElementById('catalogCounter').textContent = t.showingGames(list.length, getAllGames().length);
+    const visible = list.slice(0, visibleCount);
+    document.getElementById('catalogCounter').textContent = t.showingGames(visible.length, list.length);
+
+    const loadWrap = document.getElementById('loadMoreWrap');
+    const loadBtn = document.getElementById('loadMoreBtn');
+    if (loadWrap && loadBtn) {
+      if (list.length > visibleCount) {
+        loadWrap.hidden = false;
+        loadBtn.textContent = `Show More Games (+${list.length - visibleCount} remaining)`;
+      } else {
+        loadWrap.hidden = true;
+      }
+    }
 
     if (list.length === 0) {
       grid.innerHTML = '';
@@ -379,7 +410,7 @@
     }
     empty.hidden = true;
 
-    grid.innerHTML = list.map(g => {
+    grid.innerHTML = visible.map(g => {
       const rented = isRented(g.id);
       const wished = isWished(g.id);
       const compared = compareList.includes(g.id);
@@ -399,7 +430,7 @@
               <button class="card-action-icon ${compared ? 'compared' : ''}" data-compare="${g.id}" title="Compare side by side">${compared ? '✓' : '⇄'}</button>
             </div>
             <div class="card-res-strip mono">
-              <span>${rented ? 'OWNED PASS' : g.resolution}</span>
+              <span>${isOwnedForever(g.id) ? '♾ OWNED FOREVER' : rented ? 'OWNED PASS' : g.resolution}</span>
               <span>${g.pingMs}ms</span>
             </div>
           </div>
@@ -459,11 +490,36 @@
     grid.querySelectorAll('[data-card-action]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.cardAction;
-        if (isRented(id)) {
+        if (isOwnedForever(id)) {
+          launchOwnedForever(id);
+        } else if (isRented(id)) {
           const active = acc().rentals.find(r => r.gameId === id && (r.isFlex ? (r.remainingMs || 0) > 0 : r.expiresAt > Date.now()));
           launchStream(active.id);
         } else openGameModal(id);
       });
+    });
+  }
+
+  function renderRecommended() {
+    const strip = document.getElementById('recommendedStrip');
+    if (!strip) return;
+    const wishedGenres = (acc().wishlist || []).map(id => getGame(id)?.genre).filter(Boolean);
+    const pool = getAllGames().filter(g => !isOwnedForever(g.id));
+    const picks = (wishedGenres.length
+      ? pool.filter(g => wishedGenres.includes(g.genre))
+      : pool.filter(g => g.rating >= 4.8)
+    ).slice(0, 8);
+    strip.innerHTML = picks.map(g => `
+      <button class="recent-chip" data-open-game="${g.id}">
+        <img src="${g.image}" alt="${g.title}" />
+        <div>
+          <strong>${g.title}</strong>
+          <span>${fmt(getPlanPrice(g, 'quick'))}/3h · ★${g.rating}</span>
+        </div>
+      </button>
+    `).join('');
+    strip.querySelectorAll('[data-open-game]').forEach(el => {
+      el.addEventListener('click', () => openGameModal(el.dataset.openGame));
     });
   }
 
@@ -745,6 +801,10 @@
             </div>
             <div class="equity-track"><div class="equity-fill" style="width:${eqPct}%"></div></div>
           </div>
+          ${isOwnedForever(g.id)
+            ? `<div class="lifetime-box"><div><strong>♾ Owned Forever</strong><small>Permanent PC &amp; Laptop license active.</small></div><button class="btn btn-primary btn-sm" id="gmPlayOwnedBtn">▶ Play</button></div>`
+            : `<div class="lifetime-box"><div><strong>♾ Lifetime Ownership</strong><small>Buy once, own forever · PC/Laptop only</small></div><button class="btn btn-primary btn-sm" id="gmBuyForeverBtn">Buy ${fmt(Math.max(0.99, g.buyPrice - eq))}</button></div>`
+          }
         </div>
 
         <div class="gm-info-col">
@@ -798,8 +858,9 @@
             </button>
             <button class="btn btn-secondary btn-lg" id="gmAddCartBtn">Add to Cart</button>
           </div>
-          <div class="gm-extra-btns">
+          <div class="gm-extra-btns" style="flex-wrap:wrap">
             <button class="btn btn-ghost btn-sm" id="gmDemoBtn">▶ Try 5 Min Free</button>
+            <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + ' official gameplay trailer 4k')}" target="_blank" rel="noopener">🎬 Trailer</a>
             <button class="btn btn-ghost btn-sm" id="gmWishBtn">${wished ? '♥ Wishlisted' : '♡ Wishlist'}</button>
             <button class="btn btn-ghost btn-sm" id="gmGiftBtn">🎁 Gift Pass</button>
             <button class="btn btn-ghost btn-sm" id="gmCompareBtn">${compareList.includes(g.id) ? '✓ Comparing' : '⇄ Compare'}</button>
@@ -852,6 +913,33 @@
       });
     });
 
+    const playOwnedBtn = document.getElementById('gmPlayOwnedBtn');
+    if (playOwnedBtn) {
+      playOwnedBtn.addEventListener('click', () => { closeGameModal(); launchOwnedForever(g.id); });
+    }
+    const buyForeverBtn = document.getElementById('gmBuyForeverBtn');
+    if (buyForeverBtn) {
+      buyForeverBtn.addEventListener('click', () => {
+        const diff = Math.max(0.99, +(g.buyPrice - eq).toFixed(2));
+        closeGameModal();
+        openCheckout({
+          lines: [{ label: `♾ ${g.title} — Lifetime Ownership (Own Forever)`, price: diff }],
+          total: diff,
+          onApprove: (methodLabel) => {
+            const a = acc();
+            if (!a.ownedGames) a.ownedGames = [];
+            if (!a.ownedGames.includes(g.id)) a.ownedGames.push(g.id);
+            a.equity[g.id] = g.buyPrice;
+            const pts = Math.round(diff * 150 * getPointsMultiplier());
+            a.points += pts;
+            a.orders.unshift({ orderId: `LFT-${Date.now().toString().slice(-5)}`, title: `♾ ${g.title} (Lifetime)`, duration: 'Forever', total: diff, date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), method: methodLabel });
+            saveStore(); updateHeaderBadges(); renderCatalog();
+            return { pts, ownedGameId: g.id };
+          }
+        });
+      });
+    }
+
     content.querySelectorAll('[data-squad]').forEach(btn => {
       btn.addEventListener('click', () => { modalSquadSize = Number(btn.dataset.squad); renderGameModal(); });
     });
@@ -868,29 +956,26 @@
     document.getElementById('gmRentNowBtn').addEventListener('click', () => {
       const fullPrice = getModalTotal();
       const myShare = +(fullPrice / (g.coop ? modalSquadSize : 1)).toFixed(2);
-      if (acc().wallet < myShare) {
-        toast(`Insufficient wallet (${fmt(acc().wallet)}). Top up or redeem VAULT10!`, 'error');
-        closeGameModal();
-        document.getElementById('walletModal').hidden = false;
-        return;
-      }
-      acc().wallet -= myShare;
-      const pts = Math.round(myShare * 100 * getPointsMultiplier());
-      acc().points += pts;
-      let roomCode = null;
-      if (g.coop && modalSquadSize > 1) {
-        roomCode = `ROOM-PV-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-        if (!store.squadRooms) store.squadRooms = {};
-        store.squadRooms[roomCode] = { gameId: g.id, planId: modalPlanId, label: `Squad (${modalSquadSize}p)` };
-        unlockAchievement('squad-captain');
-      }
-      const rental = createRental(g, modalPlanId, [...modalAddons], myShare, roomCode ? `Squad ${roomCode}` : null);
-      saveStore();
-      updateHeaderBadges();
-      renderCatalog();
+      const isSquad = g.coop && modalSquadSize > 1;
       closeGameModal();
-      toast(roomCode ? `Squad Room ${roomCode} created! Share it in My Rentals.` : `Unlocked ${g.title}! +${pts} pts earned.`);
-      setTimeout(() => launchStream(rental.id), 350);
+      openCheckout({
+        lines: [{ label: `${g.title} (${getPlanObj(modalPlanId).shortLabel}${isSquad ? ` · Split ${modalSquadSize}x` : ''})`, price: myShare }],
+        total: myShare,
+        onApprove: (methodLabel) => {
+          const pts = Math.round(myShare * 100 * getPointsMultiplier());
+          acc().points += pts;
+          let roomCode = null;
+          if (isSquad) {
+            roomCode = `ROOM-PV-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+            if (!store.squadRooms) store.squadRooms = {};
+            store.squadRooms[roomCode] = { gameId: g.id, planId: modalPlanId, label: `Squad (${modalSquadSize}p)` };
+            unlockAchievement('squad-captain');
+          }
+          const rental = createRental(g, modalPlanId, [...modalAddons], myShare, roomCode ? `Squad ${roomCode}` : methodLabel);
+          saveStore(); updateHeaderBadges(); renderCatalog();
+          return { rentalId: rental.id, pts, roomCode };
+        }
+      });
     });
 
     document.getElementById('gmWishBtn').addEventListener('click', () => { toggleWishlist(g.id); renderGameModal(); });
@@ -1088,20 +1173,55 @@
   // ===================== LIBRARY VIEW =====================
   function renderLibrary() {
     const a = acc();
-    const activeRentals = a.rentals.filter(r => r.expiresAt > Date.now());
-    document.getElementById('statActiveCount').textContent = activeRentals.length;
+    const activeRentals = a.rentals.filter(r => r.isFlex ? (r.remainingMs || 0) > 0 : r.expiresAt > Date.now());
+    const ownedList = (a.ownedGames || []).map(id => getGame(id)).filter(Boolean);
+    document.getElementById('statActiveCount').textContent = activeRentals.length + ownedList.length;
     document.getElementById('statWallet').textContent = fmt(a.wallet);
     document.getElementById('statPoints').textContent = a.points.toLocaleString();
     document.getElementById('statHoursPlayed').textContent = `${(a.totalMinutesPlayed / 60).toFixed(1)}h`;
 
+    document.querySelectorAll('[data-libfilter]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.libfilter === libFilter);
+      btn.onclick = () => { libFilter = btn.dataset.libfilter; renderLibrary(); };
+    });
+
+    const filteredRentals = a.rentals.filter(r => {
+      const remMs = r.isFlex ? (r.remainingMs || 0) : (r.expiresAt - Date.now());
+      if (libFilter === 'owned') return false;
+      if (libFilter === 'active') return remMs > 0;
+      if (libFilter === 'expired') return remMs <= 0;
+      return true;
+    });
+    const showOwned = (libFilter === 'all' || libFilter === 'owned') ? ownedList : [];
+
     const grid = document.getElementById('activeRentalsGrid');
     const empty = document.getElementById('libraryEmpty');
-    if (!a.rentals.length) {
+    if (!filteredRentals.length && !showOwned.length) {
       grid.innerHTML = '';
       empty.hidden = false;
     } else {
       empty.hidden = true;
-      grid.innerHTML = a.rentals.map(r => {
+      const ownedHtml = showOwned.map(g => {
+        const mins = (a.playtimeByGame && a.playtimeByGame[g.id]) || 0;
+        return `
+          <div class="rental-card">
+            <img src="${g.image}" alt="${g.title}" />
+            <div class="rental-info">
+              <div>
+                <div class="rental-title-row">
+                  <h3>${g.title}</h3>
+                  <span class="badge-owned">♾ OWNED FOREVER</span>
+                </div>
+                <div class="rental-addons-line">PC &amp; Laptop License · Playtime: ${(mins / 60).toFixed(1)}h</div>
+              </div>
+              <div class="rental-timer-box mono"><span>✓</span><span>Lifetime Access · Auto-Save Active</span></div>
+              <div class="rental-btn-row">
+                <button class="btn btn-primary btn-sm" data-owned-launch="${g.id}">▶ Launch Stream</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      grid.innerHTML = ownedHtml + filteredRentals.map(r => {
         const g = getGame(r.gameId);
         if (!g) return '';
         const remMs = r.isFlex ? (r.remainingMs || 0) : (r.expiresAt - Date.now());
@@ -1134,6 +1254,7 @@
         `;
       }).join('');
 
+      grid.querySelectorAll('[data-owned-launch]').forEach(btn => btn.addEventListener('click', () => launchOwnedForever(btn.dataset.ownedLaunch)));
       grid.querySelectorAll('[data-launch-id]').forEach(btn => btn.addEventListener('click', () => launchStream(btn.dataset.launchId)));
       grid.querySelectorAll('[data-extend-id]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1223,6 +1344,27 @@
         toast(`Enjoyed the 5-min demo of ${g.title}? Rent a pass anytime!`);
       },
       { demoMode: true, ...makePlayerCallbacks(g, null) }
+    );
+  }
+
+  function launchOwnedForever(gameId) {
+    const g = getGame(gameId);
+    if (!g) return;
+    unlockAchievement('first-stream');
+    CloudPlayer.open(
+      g,
+      `owned-${gameId}`,
+      () => '♾ LIFETIME',
+      (playedMinutes) => {
+        const a = acc();
+        a.totalMinutesPlayed += playedMinutes;
+        if (!a.playtimeByGame) a.playtimeByGame = {};
+        a.playtimeByGame[gameId] = (a.playtimeByGame[gameId] || 0) + playedMinutes;
+        saveStore();
+        if (currentView === 'library') renderLibrary();
+        toast(`Saved ${g.title} progress to Cloud Save Vault.`, 'info');
+      },
+      makePlayerCallbacks(g, null)
     );
   }
 
@@ -1425,6 +1567,77 @@
           </table>
         </div>
       `;
+    } else if (activeAccTab === 'community') {
+      const friends = a.friends || [];
+      const posts = store.communityPosts || [];
+      panel.innerHTML = `
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>👥 Friends List (${friends.length})</h3>
+            <form class="promo-row" id="addFriendForm" style="margin-bottom:14px">
+              <input id="addFriendInput" placeholder="Add by gamertag (e.g. mike_uz)" required />
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form>
+            ${friends.map(f => `
+              <div class="friend-row">
+                <div class="friend-left">
+                  <span style="font-size:1.35rem">${f.avatar}</span>
+                  <div>
+                    <strong>@${f.gamertag}</strong> <span style="font-size:0.76rem;color:var(--text-dim)">${f.name}</span>
+                    <div style="font-size:0.74rem;color:var(--text-muted)"><span class="${f.online ? 'dot-online' : 'dot-offline'}"></span> ${f.status}</div>
+                  </div>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-invite-friend="${f.gamertag}">Invite</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="settings-card">
+            <h3>🌐 Community Feed</h3>
+            <form class="review-form" id="communityPostForm" style="margin:0 0 14px">
+              <textarea id="communityPostText" rows="2" placeholder="Share a screenshot, tip, or invite for tonight..." required></textarea>
+              <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-start">Post Update</button>
+            </form>
+            ${posts.map(p => `
+              <div class="post-card">
+                <div class="post-head"><strong>${p.avatar} @${p.user}</strong><span class="mono" style="color:var(--text-dim)">${p.time}</span></div>
+                <p class="post-text">${p.text}</p>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:var(--text-muted)">
+                  <span>${p.game}</span>
+                  <button class="btn btn-ghost btn-sm" data-like-post="${p.id}">♥ ${p.likes}</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('addFriendForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tag = document.getElementById('addFriendInput').value.trim().replace(/^@/, '');
+        if (!tag) return;
+        if (!a.friends) a.friends = [];
+        a.friends.unshift({ gamertag: tag, name: tag, avatar: '🎮', status: 'Online · PlayVault PC', online: true });
+        saveStore(); renderAccountTab();
+        toast(`Added @${tag} to your Friends List!`);
+      });
+      panel.querySelectorAll('[data-invite-friend]').forEach(btn => {
+        btn.addEventListener('click', () => toast(`Sent game invite to @${btn.dataset.inviteFriend}!`, 'info'));
+      });
+      document.getElementById('communityPostForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const txt = document.getElementById('communityPostText').value.trim();
+        if (!txt) return;
+        if (!store.communityPosts) store.communityPosts = [];
+        store.communityPosts.unshift({ id: `post-${Date.now()}`, user: a.gamertag, avatar: a.avatar, text: txt, game: 'PlayVault Community', likes: 0, time: 'Just now' });
+        saveStore(); renderAccountTab();
+        toast('Posted to Community Feed!');
+      });
+      panel.querySelectorAll('[data-like-post]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const post = store.communityPosts.find(x => x.id === btn.dataset.likePost);
+          if (post) { post.likes += 1; saveStore(); renderAccountTab(); }
+        });
+      });
     } else if (activeAccTab === 'settings') {
       panel.innerHTML = `
         <div class="settings-grid">
@@ -1580,10 +1793,16 @@
       });
       document.getElementById('createAccForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        const tagClean = document.getElementById('newTag').value.trim().replace(/^@/, '');
+        if (tagClean.toLowerCase() === 'admin') {
+          toast('The username "admin" is reserved for the sole platform administrator.', 'error');
+          return;
+        }
         const newAcc = {
           id: `acc-${Date.now()}`,
           name: document.getElementById('newName').value.trim(),
-          gamertag: document.getElementById('newTag').value.trim().replace(/^@/, ''),
+          gamertag: tagClean,
+          role: 'user',
           email: document.getElementById('newEmail').value.trim(),
           password: document.getElementById('newPass').value,
           avatar: pickedAvatar,
@@ -1592,6 +1811,9 @@
           points: 500,
           membership: null,
           wishlist: [],
+          ownedGames: [],
+          playtimeByGame: {},
+          friends: [],
           claimedFreeTrial: false,
           equity: {},
           totalMinutesPlayed: 0,
@@ -1967,6 +2189,133 @@
     }
   }, 1000);
 
+  // ===================== REALISTIC CHECKOUT & RECEIPT MODAL =====================
+  function openCheckout({ lines, total, onApprove }) {
+    const modal = document.getElementById('checkoutModal');
+    const body = document.getElementById('checkoutModalBody');
+    let method = acc().wallet >= total ? 'wallet' : 'uzcard';
+    modal.hidden = false;
+
+    function formatCard(val) {
+      return val.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    function renderForm() {
+      const needCard = method !== 'wallet';
+      const walletShort = acc().wallet < total;
+      body.innerHTML = `
+        <span class="eyebrow-pill">Secure Checkout · 256-bit TLS</span>
+        <h2 class="modal-heading">Complete Purchase</h2>
+
+        <div class="checkout-summary-box">
+          ${lines.map(l => `<div class="checkout-summary-item"><span>${l.label}</span><span class="mono">${fmt(l.price)}</span></div>`).join('')}
+          <div class="checkout-summary-item total"><span>Total Due</span><span class="mono accent-text">${fmt(total)}</span></div>
+        </div>
+
+        <div class="pay-methods">
+          <button type="button" class="pay-method-btn ${method === 'wallet' ? 'active' : ''}" data-pm="wallet">💰 Wallet<br/><small class="mono">${fmt(acc().wallet)}</small></button>
+          <button type="button" class="pay-method-btn ${method === 'uzcard' ? 'active' : ''}" data-pm="uzcard">💳 UZCARD<br/><small>HUMO</small></button>
+          <button type="button" class="pay-method-btn ${method === 'visa' ? 'active' : ''}" data-pm="visa">🌐 Visa / MC<br/><small>Global</small></button>
+        </div>
+
+        <form class="auth-form" id="realCheckoutForm">
+          <div class="card-row-2">
+            <div class="form-field"><label>Email Address *</label><input id="chkEmail" type="email" value="${acc().email}" required /></div>
+            <div class="form-field"><label>Phone Number *</label><input id="chkPhone" type="tel" value="${acc().phone || '+998 90 123 45 67'}" placeholder="+998 90 123 45 67" required /></div>
+          </div>
+          <div class="card-row-2">
+            <div class="form-field"><label>Full Name / Cardholder *</label><input id="chkHolder" value="${acc().name}" required /></div>
+            <div class="form-field"><label>Country / Billing City *</label><input id="chkCity" placeholder="Uzbekistan, Tashkent" required /></div>
+          </div>
+          ${needCard ? `
+            <div class="form-field"><label>${method === 'uzcard' ? 'UZCARD / HUMO Number (8600 / 9860) *' : 'Bank Card Number *'}</label><input id="chkCardNum" placeholder="${method === 'uzcard' ? '8600 1234 5678 9012' : '4532 1234 5678 9012'}" maxlength="19" required /></div>
+            <div class="card-row-2">
+              <div class="form-field"><label>Expiry Date (MM/YY) *</label><input id="chkExp" placeholder="09/29" maxlength="5" required /></div>
+              <div class="form-field"><label>${method === 'visa' ? 'CVV / CVC *' : 'Postal Code *'}</label><input id="chkCvc" placeholder="${method === 'visa' ? '742' : '100000'}" maxlength="6" required /></div>
+            </div>
+            <p style="font-size:0.71rem;color:var(--text-dim);margin:-4px 0 8px">Simulated checkout — raw card numbers &amp; CVV are <strong>never saved</strong> and no real funds are charged.</p>
+          ` : walletShort ? `<p style="font-size:0.8rem;color:var(--danger);margin-bottom:10px">Not enough wallet balance (${fmt(acc().wallet)}). Choose UZCARD / Visa or top up first.</p>` : `<p style="font-size:0.8rem;color:var(--accent);margin-bottom:10px">✓ Instant payment from your PlayVault Wallet balance.</p>`}
+
+          <div class="policy-checks">
+            <label><input type="checkbox" required /> <span>I confirm that PlayVault games can <strong>only be played on PC &amp; laptops</strong>.</span></label>
+            <label><input type="checkbox" required /> <span>I understand and agree that <strong>all payments are non-refundable</strong>.</span></label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" ${method === 'wallet' && walletShort ? 'disabled' : ''}>
+            Pay ${fmt(total)} Securely
+          </button>
+          <div class="secure-badge">🔒 Encrypted simulated payment · Auto-save on disconnect · Non-refundable</div>
+        </form>
+      `;
+
+      body.querySelectorAll('[data-pm]').forEach(btn => {
+        btn.addEventListener('click', () => { method = btn.dataset.pm; renderForm(); });
+      });
+
+      const numInp = document.getElementById('chkCardNum');
+      if (numInp) numInp.addEventListener('input', () => { numInp.value = formatCard(numInp.value); });
+      const expInp = document.getElementById('chkExp');
+      if (expInp) expInp.addEventListener('input', () => {
+        const d = expInp.value.replace(/\D/g, '').slice(0, 4);
+        expInp.value = d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+      });
+
+      document.getElementById('realCheckoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let last4 = 'WALLET';
+        if (needCard) {
+          const digits = document.getElementById('chkCardNum').value.replace(/\D/g, '');
+          if (digits.length < 16) { toast('Please enter a 16-digit card number.', 'error'); return; }
+          last4 = `${method === 'uzcard' ? 'UZCARD' : 'VISA'} •••• ${digits.slice(-4)}`;
+        } else {
+          if (acc().wallet < total) { toast('Insufficient wallet credit.', 'error'); return; }
+          acc().wallet = +(acc().wallet - total).toFixed(2);
+          last4 = 'PlayVault Wallet';
+        }
+
+        // Realistic processing animation
+        body.innerHTML = `<div style="text-align:center;padding:38px 18px"><div class="boot-spinner" style="margin:0 auto 16px"></div><h3 id="chkStepTitle">Connecting to Payment Gateway...</h3><p class="mono" style="color:var(--text-muted);font-size:0.8rem;margin-top:6px" id="chkStepSub">${last4}</p></div>`;
+        setTimeout(() => {
+          const t1 = document.getElementById('chkStepTitle');
+          if (t1) t1.textContent = 'Verifying 3D Secure & Fraud Check...';
+        }, 650);
+        setTimeout(() => {
+          const orderId = `PV-2026-${Math.floor(10000 + Math.random() * 89999)}`;
+          const result = onApprove(last4) || {};
+          const nowStr = new Date().toLocaleString();
+          body.innerHTML = `
+            <div style="text-align:center">
+              <div class="receipt-check">✓</div>
+              <h2 class="modal-heading">Payment Approved!</h2>
+              <p class="modal-desc">Receipt sent to <strong>${document.getElementById('chkEmail')?.value || acc().email}</strong></p>
+            </div>
+            <div class="receipt-card mono">
+              <div class="receipt-row"><span>Order ID</span><strong>${orderId}</strong></div>
+              <div class="receipt-row"><span>Payment</span><span>${last4}</span></div>
+              <div class="receipt-row"><span>Total Paid</span><strong class="accent-text">${fmt(total)}</strong></div>
+              <div class="receipt-row"><span>Date</span><span>${nowStr}</span></div>
+              ${result.pts ? `<div class="receipt-row"><span>Rewards Earned</span><span class="accent-text">+${result.pts} pts</span></div>` : ''}
+              ${result.roomCode ? `<div class="receipt-row"><span>Squad Room Code</span><strong class="accent-text">${result.roomCode}</strong></div>` : ''}
+            </div>
+            <div class="gm-actions">
+              <button class="btn btn-secondary btn-lg" id="rcpPrintBtn">🖨 Print Receipt</button>
+              <button class="btn btn-primary btn-lg" id="rcpLaunchBtn">${result.rentalId ? '▶ Launch Stream' : 'Done'}</button>
+            </div>
+          `;
+          document.getElementById('rcpPrintBtn').addEventListener('click', () => window.print());
+          document.getElementById('rcpLaunchBtn').addEventListener('click', () => {
+            modal.hidden = true;
+            if (result.rentalId) launchStream(result.rentalId);
+            else switchView('library');
+          });
+        }, 1450);
+      });
+    }
+    renderForm();
+  }
+
+  document.getElementById('closeCheckoutModal').addEventListener('click', () => { document.getElementById('checkoutModal').hidden = true; });
+
   // ===================== EVENT BINDINGS =====================
   document.getElementById('brandHome').addEventListener('click', (e) => { e.preventDefault(); switchView('store'); });
   document.getElementById('navStore').addEventListener('click', () => switchView('store'));
@@ -1975,6 +2324,16 @@
   document.getElementById('navAdmin').addEventListener('click', () => switchView('admin'));
   document.getElementById('adminBackToStoreBtn').addEventListener('click', () => switchView('store'));
   document.getElementById('openQuizBtn').addEventListener('click', openQuiz);
+  document.getElementById('surpriseMeBtn').addEventListener('click', () => {
+    const all = getAllGames();
+    const pick = all[Math.floor(Math.random() * all.length)];
+    toast(`🎰 Lucky Pick: ${pick.title}!`);
+    openGameModal(pick.id);
+  });
+  document.getElementById('loadMoreBtn').addEventListener('click', () => {
+    visibleCount += 25;
+    renderCatalog();
+  });
   document.getElementById('closeQuizModal').addEventListener('click', () => document.getElementById('quizModal').hidden = true);
   document.getElementById('joinRoomBtn').addEventListener('click', () => {
     const code = document.getElementById('joinRoomInput').value.trim().toUpperCase();
@@ -2029,7 +2388,7 @@
     });
   });
   document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-    searchInput.value = ''; searchClear.hidden = true; selectedGenre = 'All'; smartFilter = null; maxPrice = 5.0;
+    searchInput.value = ''; searchClear.hidden = true; selectedGenre = 'All'; smartFilter = null; maxPrice = 5.0; visibleCount = 24;
     priceRange.value = 5.0; document.getElementById('maxPriceLabel').textContent = '$5.00';
     document.getElementById('platformFilter').value = 'all'; document.getElementById('sortSelect').value = 'featured';
     document.querySelectorAll('[data-smart]').forEach(x => x.classList.remove('active'));
@@ -2082,7 +2441,7 @@
   document.getElementById('cmdInput').addEventListener('input', (e) => renderCmdResults(e.target.value));
 
   // Backdrop click closes any modal
-  ['gameModal', 'authModal', 'walletModal', 'compareModal', 'speedModal', 'cmdModal', 'quizModal'].forEach(id => {
+  ['gameModal', 'authModal', 'walletModal', 'compareModal', 'speedModal', 'cmdModal', 'quizModal', 'checkoutModal'].forEach(id => {
     document.getElementById(id).addEventListener('click', (e) => {
       if (e.target.id === id) {
         if (id === 'gameModal') closeGameModal();
@@ -2105,24 +2464,32 @@
   document.getElementById('checkoutBtn').addEventListener('click', () => {
     if (!store.cart.length) return;
     const { subtotal, total } = calcCartTotals();
-    if (acc().wallet < total) {
-      toast(`Short on credit (${fmt(acc().wallet)}). Top up or redeem VAULT10!`, 'error');
-      closeCart(); document.getElementById('walletModal').hidden = false; return;
-    }
-    acc().wallet -= total;
-    const pts = Math.round(total * 100 * getPointsMultiplier());
-    acc().points += pts;
-    const ratio = subtotal > 0 ? total / subtotal : 1;
-    const count = store.cart.length;
-    store.cart.forEach(item => {
-      const g = getGame(item.gameId);
-      const addonPrice = item.addons.reduce((s, id) => s + (ADDONS.find(a => a.id === id)?.price || 0), 0);
-      createRental(g, item.planId, item.addons, +((getPlanPrice(g, item.planId) + addonPrice) * ratio).toFixed(2));
+    const snapshot = [...store.cart];
+    const lines = snapshot.map(it => {
+      const g = getGame(it.gameId);
+      const addonPrice = it.addons.reduce((s, id) => s + (ADDONS.find(a => a.id === id)?.price || 0), 0);
+      return { label: `${g.title} (${getPlanObj(it.planId).shortLabel})`, price: getPlanPrice(g, it.planId) + addonPrice };
     });
-    store.cart = []; store.promoCode = null;
-    saveStore(); updateHeaderBadges(); closeCart();
-    toast(`Unlocked ${count} ${count === 1 ? 'game' : 'games'}! +${pts} Rewards Points earned.`);
-    switchView('library');
+    closeCart();
+    openCheckout({
+      lines,
+      total,
+      onApprove: (methodLabel) => {
+        const pts = Math.round(total * 100 * getPointsMultiplier());
+        acc().points += pts;
+        const ratio = subtotal > 0 ? total / subtotal : 1;
+        let lastRentalId = null;
+        snapshot.forEach(item => {
+          const g = getGame(item.gameId);
+          const addonPrice = item.addons.reduce((s, id) => s + (ADDONS.find(a => a.id === id)?.price || 0), 0);
+          const r = createRental(g, item.planId, item.addons, +((getPlanPrice(g, item.planId) + addonPrice) * ratio).toFixed(2), methodLabel);
+          lastRentalId = r.id;
+        });
+        store.cart = []; store.promoCode = null;
+        saveStore(); updateHeaderBadges();
+        return { rentalId: lastRentalId, pts };
+      }
+    });
   });
 
   // Footer
@@ -2147,7 +2514,7 @@
     } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
       e.preventDefault(); openCmd();
     } else if (e.key === 'Escape') {
-      ['gameModal', 'authModal', 'walletModal', 'compareModal', 'speedModal', 'cmdModal', 'quizModal'].forEach(id => {
+      ['gameModal', 'authModal', 'walletModal', 'compareModal', 'speedModal', 'cmdModal', 'quizModal', 'checkoutModal'].forEach(id => {
         if (!document.getElementById(id).hidden) {
           if (id === 'gameModal') closeGameModal();
           else document.getElementById(id).hidden = true;
@@ -2157,14 +2524,23 @@
     }
   });
 
-  // Also add global safe error handler so every dynamically rendered img falls back cleanly offline
+  // 2-tier safe image error handler (Steam header.jpg -> generated SVG poster)
   document.addEventListener('error', (e) => {
     const el = e.target;
-    if (el && el.tagName === 'IMG' && !el.dataset.fbApplied) {
-      el.dataset.fbApplied = '1';
-      const src = el.getAttribute('src') || '';
-      const match = getAllGames().find(g => g.image === src);
-      if (match && match.fallbackImage) el.src = match.fallbackImage;
+    if (!el || el.tagName !== 'IMG') return;
+    const src = el.getAttribute('src') || '';
+    if (!el.dataset.fbStep) {
+      el.dataset.fbStep = '1';
+      const match = [...getAllGames(), ...(typeof COMING_SOON_GAMES !== 'undefined' ? COMING_SOON_GAMES : [])].find(g => g.image === src);
+      if (match && match.fallbackImage && match.fallbackImage !== src) {
+        el.src = match.fallbackImage;
+        return;
+      }
+    }
+    if (el.dataset.fbStep !== '2') {
+      el.dataset.fbStep = '2';
+      const title = el.getAttribute('alt') || 'PLAYVAULT';
+      el.src = makePosterDataUri(title, 'PLAYVAULT', '#22e59b');
     }
   }, true);
 
@@ -2190,6 +2566,46 @@
     });
   }
 
+  // Notifications Modal & Donate Button
+  document.getElementById('openNotifBtn').addEventListener('click', () => {
+    document.getElementById('notifModal').hidden = false;
+    document.getElementById('notifBadge').hidden = true;
+    document.getElementById('notifListBody').innerHTML = (typeof GAME_UPDATES !== 'undefined' ? GAME_UPDATES : []).map(u => `
+      <div class="notif-item">
+        <div class="notif-head"><strong>${u.game} · <span class="accent-text mono">${u.version}</span></strong><small class="mono" style="color:var(--text-dim)">${u.time}</small></div>
+        <p>${u.note}</p>
+      </div>
+    `).join('');
+  });
+  document.getElementById('closeNotifModal').addEventListener('click', () => { document.getElementById('notifModal').hidden = true; });
+  document.getElementById('footerDonateBtn').addEventListener('click', () => {
+    openCheckout({
+      lines: [{ label: '♥ Support PlayVault Development (Donation)', price: 5.00 }],
+      total: 5.00,
+      onApprove: (methodLabel) => {
+        const pts = 500;
+        acc().points += pts;
+        acc().orders.unshift({ orderId: `DON-${Date.now().toString().slice(-5)}`, title: '♥ PlayVault Donation', duration: 'Support', total: 5.00, date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), method: methodLabel });
+        saveStore(); updateHeaderBadges();
+        toast('Thank you for supporting PlayVault! +500 pts badge bonus.');
+        return { pts };
+      }
+    });
+  });
+
+  // Real Browser Offline / Online Auto-Save Protection
+  window.addEventListener('offline', () => {
+    saveStore();
+    const b = document.getElementById('offlineBanner');
+    if (b) b.hidden = false;
+    toast('⚡ Connection interrupted — progress auto-saved to Cloud Vault!', 'error');
+  });
+  window.addEventListener('online', () => {
+    const b = document.getElementById('offlineBanner');
+    if (b) b.hidden = true;
+    toast('✅ Connection restored! Cloud save synced.', 'success');
+  });
+
   // Init
   applyTheme(store.themeId);
   applyLanguage(store.lang || 'en');
@@ -2203,6 +2619,7 @@
   renderBundles();
   renderPlans();
   renderFaqs();
+  renderRecommended();
   renderRecentlyViewed();
   updateHeaderBadges();
 })();

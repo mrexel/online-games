@@ -9,13 +9,13 @@ const I18N = {
     ftTag: 'WEEKLY FREE CLOUD TRIAL · EPIC DROP', ftTitle: (t) => `Play ${t} Free for 3 Hours!`,
     ftBtnClaim: '🎁 Claim Free 3h Trial', ftBtnLaunch: '✓ Claimed — Launch',
     dealsEyebrow: 'Flash Deals · Up to 40% Off', dealsTitle: 'Weekend Rental Specials', endsIn: 'ENDS IN',
-    catalogTitle: 'Browse All 24 Famous Games', catalogSub: 'Filter by genre, price, co-op, ray tracing, or compare up to 3 games side by side.',
+    catalogTitle: 'Browse All 74 Famous Games', catalogSub: 'Filter by genre, price, co-op, ray tracing, or compare up to 3 games side by side.',
     helpPick: '🎲 Help Me Pick', showingGames: (a, b) => `Showing ${a} of ${b} games`,
-    searchPlaceholder: 'Search 24 games, studios, tags (e.g., Wukong, Horror, Co-op)...',
+    searchPlaceholder: 'Search 74 games, studios, tags (e.g., Skyrim, CS2, Portal)...',
     allPlatforms: 'All Platforms',
     sortFeatured: 'Sort: Featured', sortPriceAsc: 'Price: Low to High', sortPriceDesc: 'Price: High to Low',
     sortRating: 'Highest Rated', sortSale: 'Biggest Discount', sortNewest: 'Newest Releases',
-    smartSale: '🔥 On Sale', smartCoop: '👥 Co-Op / Multi', smartRT: '✨ Ray Tracing', smart120: '⚡ 120 FPS', smartUnder: '💸 Under $2.50',
+    smartSale: '🔥 On Sale', smartClassics: '🏆 Classics', smartCoop: '👥 Co-Op / Multi', smartRT: '✨ Ray Tracing', smart120: '⚡ 120 FPS', smartUnder: '💸 Under $2.50',
     from: 'From', hr: 'hr', rent: 'Rent', play: 'Play', ownedPass: 'OWNED PASS',
     rentBundle: 'Rent Bundle', bundlesEyebrow: 'Triple-Game Packs', bundlesTitle: 'Curated Rental Bundles',
     bundlesSub: 'Rent 3 iconic blockbusters together on a 24-Hour Day Pass and unlock instant 30–35% bundle savings.',
@@ -82,13 +82,13 @@ const I18N = {
     ftTag: 'БЕСПЛАТНАЯ ПРОБНАЯ ИГРА НЕДЕЛИ', ftTitle: (t) => `Играйте в ${t} бесплатно 3 часа!`,
     ftBtnClaim: '🎁 Забрать 3 часа бесплатно', ftBtnLaunch: '✓ Получено — Запустить',
     dealsEyebrow: 'Скидки дня · до −40%', dealsTitle: 'Спецпредложения выходных', endsIn: 'ДО КОНЦА',
-    catalogTitle: 'Все 24 популярные игры', catalogSub: 'Фильтруйте по жанру, цене, кооперативу, рейтрейсингу или сравнивайте до 3 игр.',
+    catalogTitle: 'Все 74 популярные и легендарные игры', catalogSub: 'Фильтруйте по жанру, цене, классике, кооперативу или сравнивайте до 3 игр.',
     helpPick: '🎲 Подобрать игру', showingGames: (a, b) => `Показано ${a} из ${b} игр`,
-    searchPlaceholder: 'Поиск игр, студий, жанров (например: Wukong, Horror, Co-op)...',
+    searchPlaceholder: 'Поиск 74 игр (например: Skyrim, CS2, Portal, Witcher)...',
     allPlatforms: 'Все платформы',
     sortFeatured: 'Сортировка: Популярные', sortPriceAsc: 'Цена: по возрастанию', sortPriceDesc: 'Цена: по убыванию',
     sortRating: 'Высокий рейтинг', sortSale: 'Макс. скидка', sortNewest: 'Новинки',
-    smartSale: '🔥 Со скидкой', smartCoop: '👥 Кооп / Онлайн', smartRT: '✨ Трассировка лучей', smart120: '⚡ 120 FPS', smartUnder: '💸 До $2.50',
+    smartSale: '🔥 Со скидкой', smartClassics: '🏆 Классика', smartCoop: '👥 Кооп / Онлайн', smartRT: '✨ Трассировка лучей', smart120: '⚡ 120 FPS', smartUnder: '💸 До $2.50',
     from: 'От', hr: 'ч', rent: 'Аренда', play: 'Играть', ownedPass: 'В БИБЛИОТЕКЕ',
     rentBundle: 'Взять набор', bundlesEyebrow: 'Наборы по 3 игры', bundlesTitle: 'Выгодные наборы аренды',
     bundlesSub: 'Арендуйте 3 хита сразу на 24 часа и сэкономьте 30–35%.',
@@ -210,13 +210,13 @@ const I18N = {
     ftTag: "HAFTANING BEPUL O'YINI · EPIC DROP", ftTitle: (t) => `${t} o'yinini 3 soat bepul o'ynang!`,
     ftBtnClaim: '🎁 3 soat bepul olish', ftBtnLaunch: '✓ Olingan — Boshlash',
     dealsEyebrow: 'Chegirmalar · 40% gacha', dealsTitle: 'Dam olish kuni takliflari', endsIn: 'TUGASHIGACHA',
-    catalogTitle: "Barcha 24 mashhur o'yinlar", catalogSub: "Janr, narx, ko-op, ray tracing bo'yicha saralang yoki 3 tagacha o'yinni solishtiring.",
+    catalogTitle: "Barcha 74 mashhur va afsonaviy o'yinlar", catalogSub: "Janr, narx, klassika, ko-op bo'yicha saralang yoki 3 tagacha o'yinni solishtiring.",
     helpPick: "🎲 O'yin tanlash", showingGames: (a, b) => `${b} tadan ${a} ta o'yin ko'rsatilmoqda`,
-    searchPlaceholder: "O'yin, studiya yoki janr qidiring (masalan: Wukong, Horror, Co-op)...",
+    searchPlaceholder: "74 o'yin qidiring (masalan: Skyrim, CS2, Portal)...",
     allPlatforms: 'Barcha platformalar',
     sortFeatured: 'Saralash: Mashhurlari', sortPriceAsc: 'Narx: Arzondan qimmatga', sortPriceDesc: 'Narx: Qimmatdan arzonga',
     sortRating: 'Yuqori reyting', sortSale: 'Eng katta chegirma', sortNewest: 'Yangi chiqqanlar',
-    smartSale: '🔥 Chegirmada', smartCoop: "👥 Ko-op / Do'stlar bilan", smartRT: '✨ Ray Tracing', smart120: '⚡ 120 FPS', smartUnder: '💸 $2.50 gacha',
+    smartSale: '🔥 Chegirmada', smartClassics: '🏆 Klassika', smartCoop: "👥 Ko-op / Do'stlar bilan", smartRT: '✨ Ray Tracing', smart120: '⚡ 120 FPS', smartUnder: '💸 $2.50 gacha',
     from: 'Dan', hr: 's', rent: 'Ijara', play: "O'ynash", ownedPass: 'MAVJUD',
     rentBundle: "To'plamni olish", bundlesEyebrow: "3 o'yinlik to'plamlar", bundlesTitle: "Foydali ijara to'plamlari",
     bundlesSub: "3 ta xit o'yinni 24 soatga birga ijaraga oling va 30–35% tejang.",
@@ -378,7 +378,7 @@ function applyLanguage(lang) {
     sf.options[5].textContent = t.sortNewest;
   }
 
-  const smartMap = { sale: t.smartSale, coop: t.smartCoop, rayTracing: t.smartRT, fps120: t.smart120, under250: t.smartUnder };
+  const smartMap = { sale: t.smartSale, classics: t.smartClassics, coop: t.smartCoop, rayTracing: t.smartRT, fps120: t.smart120, under250: t.smartUnder };
   document.querySelectorAll('[data-smart]').forEach(btn => {
     if (smartMap[btn.dataset.smart]) btn.textContent = smartMap[btn.dataset.smart];
   });
